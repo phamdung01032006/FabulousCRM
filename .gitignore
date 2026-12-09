@@ -1,0 +1,29 @@
+# Cấu hình cá nhân
+1c.env
+env.json
+
+# Infobase dạng file và file sao lưu
+ib/
+*.1CD
+*.dt
+!dt/.gitkeep
+*.cf
+*.cfe
+*.epf.bak
+
+# File theo dõi dump của riêng từng máy — đưa lên Git sẽ xung đột liên tục khi làm nhóm
+src/cf/ConfigDumpInfo.xml
+
+# Log của script
+logs/*
+!logs/.gitkeep
+
+# Skill mentor: nhận từ giảng viên, không đưa lên Git
+.claude/skills/*
+!.claude/skills/README.md
+.agents/skills/
+.claude/settings.local.json
+
+# Rác hệ điều hành / editor
+.DS_Store
+Thumbs.db

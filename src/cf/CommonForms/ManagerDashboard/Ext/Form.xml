@@ -1,0 +1,656 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoCommandBar name="FormCommandBar" id="-1">
+		<ChildItems>
+			<Button name="FormRefreshDashboard" id="106">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.RefreshDashboard</CommandName>
+				<ExtendedTooltip name="FormRefreshDashboardExtendedTooltip" id="107"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<UsualGroup name="GroupManagerKPI" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group manager KPI</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group manager KPI</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="GroupManagerKPIExtendedTooltip" id="2"/>
+			<ChildItems>
+				<InputField name="SoldVehiclesCount" id="6">
+					<DataPath>SoldVehiclesCount</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="SoldVehiclesCountContextMenu" id="7"/>
+					<ExtendedTooltip name="SoldVehiclesCountExtendedTooltip" id="8"/>
+				</InputField>
+				<InputField name="ConversionRate" id="9">
+					<DataPath>ConversionRate</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="ConversionRateContextMenu" id="10"/>
+					<ExtendedTooltip name="ConversionRateExtendedTooltip" id="11"/>
+				</InputField>
+				<InputField name="MonthlySalesAmount" id="3">
+					<DataPath>MonthlySalesAmount</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="MonthlySalesAmountContextMenu" id="4"/>
+					<ExtendedTooltip name="MonthlySalesAmountExtendedTooltip" id="5"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<UsualGroup name="GroupCharts" id="12">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group charts</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group charts</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="GroupChartsExtendedTooltip" id="13"/>
+			<ChildItems>
+				<ChartField name="SalesChart" id="14">
+					<DataPath>SalesChart</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Doanh số theo tuần</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Top</TitleLocation>
+					<ContextMenu name="SalesChartContextMenu" id="15"/>
+					<ExtendedTooltip name="SalesChartExtendedTooltip" id="16"/>
+				</ChartField>
+				<ChartField name="FunnelChart" id="17">
+					<DataPath>FunnelChart</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Phễu chuyển đổi</v8:content>
+						</v8:item>
+					</Title>
+					<TitleLocation>Top</TitleLocation>
+					<ContextMenu name="FunnelChartContextMenu" id="18"/>
+					<ExtendedTooltip name="FunnelChartExtendedTooltip" id="19"/>
+				</ChartField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="PagesAlerts" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Pages alerts</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Pages alerts</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="PagesAlertsExtendedTooltip" id="21"/>
+			<ChildItems>
+				<Page name="PageOverdueTasks" id="22">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Nhiệm vụ quá hạn</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Page overdue tasks</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>HorizontalIfPossible</Group>
+					<ExtendedTooltip name="PageOverdueTasksExtendedTooltip" id="23"/>
+					<ChildItems>
+						<Table name="OverdueTasksTable" id="28">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>OverdueTasksTable</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="OverdueTasksTableContextMenu" id="29"/>
+							<AutoCommandBar name="OverdueTasksTableCommandBar" id="30"/>
+							<ExtendedTooltip name="OverdueTasksTableExtendedTooltip" id="31"/>
+							<SearchStringAddition name="OverdueTasksTableSearchString" id="32">
+								<AdditionSource>
+									<Item>OverdueTasksTable</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="OverdueTasksTableSearchStringContextMenu" id="33"/>
+								<ExtendedTooltip name="OverdueTasksTableSearchStringExtendedTooltip" id="34"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="OverdueTasksTableViewStatus" id="35">
+								<AdditionSource>
+									<Item>OverdueTasksTable</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="OverdueTasksTableViewStatusContextMenu" id="36"/>
+								<ExtendedTooltip name="OverdueTasksTableViewStatusExtendedTooltip" id="37"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="OverdueTasksTableSearchControl" id="38">
+								<AdditionSource>
+									<Item>OverdueTasksTable</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="OverdueTasksTableSearchControlContextMenu" id="39"/>
+								<ExtendedTooltip name="OverdueTasksTableSearchControlExtendedTooltip" id="40"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="OverdueTasksTableTask" id="41">
+									<DataPath>OverdueTasksTable.Task</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="OverdueTasksTableTaskContextMenu" id="42"/>
+									<ExtendedTooltip name="OverdueTasksTableTaskExtendedTooltip" id="43"/>
+								</InputField>
+								<InputField name="OverdueTasksTableEmployee" id="44">
+									<DataPath>OverdueTasksTable.Employee</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="OverdueTasksTableEmployeeContextMenu" id="45"/>
+									<ExtendedTooltip name="OverdueTasksTableEmployeeExtendedTooltip" id="46"/>
+								</InputField>
+								<InputField name="OverdueTasksTableDemand" id="47">
+									<DataPath>OverdueTasksTable.Demand</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="OverdueTasksTableDemandContextMenu" id="48"/>
+									<ExtendedTooltip name="OverdueTasksTableDemandExtendedTooltip" id="49"/>
+								</InputField>
+								<InputField name="OverdueTasksTableDueAt" id="50">
+									<DataPath>OverdueTasksTable.DueAt</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="OverdueTasksTableDueAtContextMenu" id="51"/>
+									<ExtendedTooltip name="OverdueTasksTableDueAtExtendedTooltip" id="52"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="PageAgedVehicles" id="24">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Xe mở bán lâu</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Page aged vehicles</v8:content>
+						</v8:item>
+					</ToolTip>
+					<ExtendedTooltip name="PageAgedVehiclesExtendedTooltip" id="25"/>
+					<ChildItems>
+						<Table name="AgedVehiclesTable" id="53">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>AgedVehiclesTable</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="AgedVehiclesTableContextMenu" id="54"/>
+							<AutoCommandBar name="AgedVehiclesTableCommandBar" id="55"/>
+							<ExtendedTooltip name="AgedVehiclesTableExtendedTooltip" id="56"/>
+							<SearchStringAddition name="AgedVehiclesTableSearchString" id="57">
+								<AdditionSource>
+									<Item>AgedVehiclesTable</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="AgedVehiclesTableSearchStringContextMenu" id="58"/>
+								<ExtendedTooltip name="AgedVehiclesTableSearchStringExtendedTooltip" id="59"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="AgedVehiclesTableViewStatus" id="60">
+								<AdditionSource>
+									<Item>AgedVehiclesTable</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="AgedVehiclesTableViewStatusContextMenu" id="61"/>
+								<ExtendedTooltip name="AgedVehiclesTableViewStatusExtendedTooltip" id="62"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="AgedVehiclesTableSearchControl" id="63">
+								<AdditionSource>
+									<Item>AgedVehiclesTable</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="AgedVehiclesTableSearchControlContextMenu" id="64"/>
+								<ExtendedTooltip name="AgedVehiclesTableSearchControlExtendedTooltip" id="65"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="AgedVehiclesTableVehicle" id="66">
+									<DataPath>AgedVehiclesTable.Vehicle</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="AgedVehiclesTableVehicleContextMenu" id="67"/>
+									<ExtendedTooltip name="AgedVehiclesTableVehicleExtendedTooltip" id="68"/>
+								</InputField>
+								<InputField name="AgedVehiclesTableModel" id="69">
+									<DataPath>AgedVehiclesTable.Model</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="AgedVehiclesTableModelContextMenu" id="70"/>
+									<ExtendedTooltip name="AgedVehiclesTableModelExtendedTooltip" id="71"/>
+								</InputField>
+								<InputField name="AgedVehiclesTableListPrice" id="72">
+									<DataPath>AgedVehiclesTable.ListPrice</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="AgedVehiclesTableListPriceContextMenu" id="73"/>
+									<ExtendedTooltip name="AgedVehiclesTableListPriceExtendedTooltip" id="74"/>
+								</InputField>
+								<InputField name="AgedVehiclesTableDaysOnSale" id="75">
+									<DataPath>AgedVehiclesTable.DaysOnSale</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="AgedVehiclesTableDaysOnSaleContextMenu" id="76"/>
+									<ExtendedTooltip name="AgedVehiclesTableDaysOnSaleExtendedTooltip" id="77"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="PageExpiredDeposits" id="26">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Cọc hết hạn</v8:content>
+						</v8:item>
+					</Title>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Page expired deposits</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>HorizontalIfPossible</Group>
+					<ExtendedTooltip name="PageExpiredDepositsExtendedTooltip" id="27"/>
+					<ChildItems>
+						<Table name="ExpiredDepositsTable" id="78">
+							<Representation>List</Representation>
+							<AutoInsertNewRow>true</AutoInsertNewRow>
+							<EnableStartDrag>true</EnableStartDrag>
+							<EnableDrag>true</EnableDrag>
+							<DataPath>ExpiredDepositsTable</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ExpiredDepositsTableContextMenu" id="79"/>
+							<AutoCommandBar name="ExpiredDepositsTableCommandBar" id="80"/>
+							<ExtendedTooltip name="ExpiredDepositsTableExtendedTooltip" id="81"/>
+							<SearchStringAddition name="ExpiredDepositsTableSearchString" id="82">
+								<AdditionSource>
+									<Item>ExpiredDepositsTable</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ExpiredDepositsTableSearchStringContextMenu" id="83"/>
+								<ExtendedTooltip name="ExpiredDepositsTableSearchStringExtendedTooltip" id="84"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ExpiredDepositsTableViewStatus" id="85">
+								<AdditionSource>
+									<Item>ExpiredDepositsTable</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ExpiredDepositsTableViewStatusContextMenu" id="86"/>
+								<ExtendedTooltip name="ExpiredDepositsTableViewStatusExtendedTooltip" id="87"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ExpiredDepositsTableSearchControl" id="88">
+								<AdditionSource>
+									<Item>ExpiredDepositsTable</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ExpiredDepositsTableSearchControlContextMenu" id="89"/>
+								<ExtendedTooltip name="ExpiredDepositsTableSearchControlExtendedTooltip" id="90"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="ExpiredDepositsTableDepositDoc" id="91">
+									<DataPath>ExpiredDepositsTable.DepositDoc</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ExpiredDepositsTableDepositDocContextMenu" id="92"/>
+									<ExtendedTooltip name="ExpiredDepositsTableDepositDocExtendedTooltip" id="93"/>
+								</InputField>
+								<InputField name="ExpiredDepositsTableVehicle" id="94">
+									<DataPath>ExpiredDepositsTable.Vehicle</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ExpiredDepositsTableVehicleContextMenu" id="95"/>
+									<ExtendedTooltip name="ExpiredDepositsTableVehicleExtendedTooltip" id="96"/>
+								</InputField>
+								<InputField name="ExpiredDepositsTableCustomer" id="97">
+									<DataPath>ExpiredDepositsTable.Customer</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ExpiredDepositsTableCustomerContextMenu" id="98"/>
+									<ExtendedTooltip name="ExpiredDepositsTableCustomerExtendedTooltip" id="99"/>
+								</InputField>
+								<InputField name="ExpiredDepositsTableDepositAmount" id="100">
+									<DataPath>ExpiredDepositsTable.DepositAmount</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ExpiredDepositsTableDepositAmountContextMenu" id="101"/>
+									<ExtendedTooltip name="ExpiredDepositsTableDepositAmountExtendedTooltip" id="102"/>
+								</InputField>
+								<InputField name="ExpiredDepositsTableExpiresOn" id="103">
+									<DataPath>ExpiredDepositsTable.ExpiresOn</DataPath>
+									<EditMode>EnterOnInput</EditMode>
+									<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+									<ContextMenu name="ExpiredDepositsTableExpiresOnContextMenu" id="104"/>
+									<ExtendedTooltip name="ExpiredDepositsTableExpiresOnExtendedTooltip" id="105"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="MonthlySalesAmount" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Doanh số tháng</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="SoldVehiclesCount" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Số xe đã bán</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>8</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ConversionRate" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Tỷ lệ chuyển đổi (%)</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>5</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="OverdueTasksTable" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Nhiệm vụ quá hạn</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Task" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Task</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Caretasks</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Employee" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Employee</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Employees</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Demand" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Demand</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.PurchaseDemands</v8:Type>
+					</Type>
+				</Column>
+				<Column name="DueAt" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Due at</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="AgedVehiclesTable" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Xe mở bán lâu</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Vehicle" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Vehicle</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Vehicles</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Model" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Model</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.VehicleModels</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ListPrice" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>List price</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="DaysOnSale" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Days on sale</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>5</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ExpiredDepositsTable" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Cọc hết hạn</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="DepositDoc" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Deposit doc</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.VehicleDeposit</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Vehicle" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Vehicle</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Vehicles</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Customer" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Customer</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Customers</v8:Type>
+					</Type>
+				</Column>
+				<Column name="DepositAmount" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Deposit amount</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ExpiresOn" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Expires on</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="SalesChart" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Sales chart</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.2/data/chart">d5p1:Chart</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="FunnelChart" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Funnel chart</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.2/data/chart">d5p1:Chart</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="RefreshDashboard" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Làm mới</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Refresh dashboard</v8:content>
+				</v8:item>
+			</ToolTip>
+		</Command>
+	</Commands>
+</Form>

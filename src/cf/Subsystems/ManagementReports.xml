@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<MetaDataObject xmlns="http://v8.1c.ru/8.3/MDClasses" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:cmi="http://v8.1c.ru/8.2/managed-application/cmi" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xpr="http://v8.1c.ru/8.3/xcf/predef" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<Subsystem uuid="00ad72b0-c972-47f4-bf90-88894157bef4">
+		<Properties>
+			<Name>ManagementReports</Name>
+			<Synonym>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Báo cáo</v8:content>
+				</v8:item>
+			</Synonym>
+			<Comment>Phân tích kết quả kinh doanh và hiệu suất</Comment>
+			<IncludeHelpInContents>true</IncludeHelpInContents>
+			<IncludeInCommandInterface>true</IncludeInCommandInterface>
+			<UseOneCommand>false</UseOneCommand>
+			<Explanation/>
+			<Picture/>
+			<Content>
+				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.SalesResults</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.BusinessAudit</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.WaitingDemands</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.AvailableVehicles</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.CareWorkload</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.MatchResultsReview</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.CompletedSales</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ConversionFunnel</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ConsultantPerformance</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.AgedVehicles</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.LeadSourceEffectiveness</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.DepositControl</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.BusinessAuditReview</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.BusinessPolicyForm</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.ManagerDashboard</xr:Item>
+			</Content>
+		</Properties>
+		<ChildObjects/>
+	</Subsystem>
+</MetaDataObject>

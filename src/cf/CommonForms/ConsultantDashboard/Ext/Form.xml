@@ -1,0 +1,290 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoCommandBar name="FormCommandBar" id="-1">
+		<ChildItems>
+			<Button name="FormRefreshDashboard" id="43">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.RefreshDashboard</CommandName>
+				<ExtendedTooltip name="FormRefreshDashboardExtendedTooltip" id="44"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<UsualGroup name="GroupKPI" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group KPI</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group KPI</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="GroupKPIExtendedTooltip" id="2"/>
+			<ChildItems>
+				<InputField name="OverdueTasksCount" id="6">
+					<DataPath>OverdueTasksCount</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="OverdueTasksCountContextMenu" id="7"/>
+					<ExtendedTooltip name="OverdueTasksCountExtendedTooltip" id="8"/>
+				</InputField>
+				<InputField name="TodayTasksCount" id="9">
+					<DataPath>TodayTasksCount</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="TodayTasksCountContextMenu" id="10"/>
+					<ExtendedTooltip name="TodayTasksCountExtendedTooltip" id="11"/>
+				</InputField>
+				<InputField name="WaitingVehiclesCount" id="12">
+					<DataPath>WaitingVehiclesCount</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="WaitingVehiclesCountContextMenu" id="13"/>
+					<ExtendedTooltip name="WaitingVehiclesCountExtendedTooltip" id="14"/>
+				</InputField>
+				<InputField name="MyDemandsCount" id="3">
+					<DataPath>MyDemandsCount</DataPath>
+					<ReadOnly>true</ReadOnly>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="MyDemandsCountContextMenu" id="4"/>
+					<ExtendedTooltip name="MyDemandsCountExtendedTooltip" id="5"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Table name="TaskList" id="15">
+			<Representation>List</Representation>
+			<ReadOnly>true</ReadOnly>
+			<AutoInsertNewRow>true</AutoInsertNewRow>
+			<EnableStartDrag>true</EnableStartDrag>
+			<EnableDrag>true</EnableDrag>
+			<DataPath>TaskList</DataPath>
+			<RowFilter xsi:nil="true"/>
+			<ContextMenu name="TaskListContextMenu" id="16"/>
+			<AutoCommandBar name="TaskListCommandBar" id="17"/>
+			<ExtendedTooltip name="TaskListExtendedTooltip" id="18"/>
+			<SearchStringAddition name="TaskListSearchString" id="19">
+				<AdditionSource>
+					<Item>TaskList</Item>
+					<Type>SearchStringRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="TaskListSearchStringContextMenu" id="20"/>
+				<ExtendedTooltip name="TaskListSearchStringExtendedTooltip" id="21"/>
+			</SearchStringAddition>
+			<ViewStatusAddition name="TaskListViewStatus" id="22">
+				<AdditionSource>
+					<Item>TaskList</Item>
+					<Type>ViewStatusRepresentation</Type>
+				</AdditionSource>
+				<ContextMenu name="TaskListViewStatusContextMenu" id="23"/>
+				<ExtendedTooltip name="TaskListViewStatusExtendedTooltip" id="24"/>
+			</ViewStatusAddition>
+			<SearchControlAddition name="TaskListSearchControl" id="25">
+				<AdditionSource>
+					<Item>TaskList</Item>
+					<Type>SearchControl</Type>
+				</AdditionSource>
+				<ContextMenu name="TaskListSearchControlContextMenu" id="26"/>
+				<ExtendedTooltip name="TaskListSearchControlExtendedTooltip" id="27"/>
+			</SearchControlAddition>
+			<ChildItems>
+				<InputField name="TaskListTaskRef" id="28">
+					<DataPath>TaskList.TaskRef</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="TaskListTaskRefContextMenu" id="29"/>
+					<ExtendedTooltip name="TaskListTaskRefExtendedTooltip" id="30"/>
+				</InputField>
+				<InputField name="TaskListDemand" id="31">
+					<DataPath>TaskList.Demand</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="TaskListDemandContextMenu" id="32"/>
+					<ExtendedTooltip name="TaskListDemandExtendedTooltip" id="33"/>
+				</InputField>
+				<InputField name="TaskListReason" id="34">
+					<DataPath>TaskList.Reason</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="TaskListReasonContextMenu" id="35"/>
+					<ExtendedTooltip name="TaskListReasonExtendedTooltip" id="36"/>
+				</InputField>
+				<InputField name="TaskListDueAt" id="37">
+					<DataPath>TaskList.DueAt</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="TaskListDueAtContextMenu" id="38"/>
+					<ExtendedTooltip name="TaskListDueAtExtendedTooltip" id="39"/>
+				</InputField>
+				<InputField name="TaskListScore" id="40">
+					<DataPath>TaskList.Score</DataPath>
+					<EditMode>EnterOnInput</EditMode>
+					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+					<ContextMenu name="TaskListScoreContextMenu" id="41"/>
+					<ExtendedTooltip name="TaskListScoreExtendedTooltip" id="42"/>
+				</InputField>
+			</ChildItems>
+		</Table>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="MyDemandsCount" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>My demands count</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="WaitingVehiclesCount" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Waiting vehicles count</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="TodayTasksCount" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Today tasks count</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="OverdueTasksCount" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Overdue tasks count</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Any</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="TaskList" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Task list</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="TaskRef" id="1">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Task ref</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Caretasks</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Demand" id="2">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Demand</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.PurchaseDemands</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Reason" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Reason</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:EnumRef.TaskReason</v8:Type>
+					</Type>
+				</Column>
+				<Column name="DueAt" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Due at</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>DateTime</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Score" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Score</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>5</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="RefreshDashboard" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Làm mới</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Refresh dashboard</v8:content>
+				</v8:item>
+			</ToolTip>
+		</Command>
+	</Commands>
+</Form>
