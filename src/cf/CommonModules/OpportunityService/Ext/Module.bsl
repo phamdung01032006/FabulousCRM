@@ -246,7 +246,14 @@ Function RegisterInterest(DemandRef, VehicleRef, RelationStatus, Note = "") Expo
 
 		RecordManager.RelationStatus = RelationStatus;
 		RecordManager.CalculatedAt = CurrentSessionDate();
-		RecordManager.Write();
+		SetPrivilegedMode(True);
+		Try
+			RecordManager.Write();
+		Except
+			SetPrivilegedMode(False);
+			Raise;
+		EndTry;
+		SetPrivilegedMode(False);
 
 		// Nếu khách quan tâm mà nhu cầu còn ở New hoặc WaitingForVehicle -> chuyển sang Consulting
 		If RelationStatus = Enums.MatchRelationStatus.Interested Then
@@ -304,20 +311,16 @@ Function TransferDemand(DemandRef, NewEmployeeRef, Reason = "") Export
 	Try
 		DemandObj = DemandRef.GetObject();
 		OldEmployee = DemandObj.AssignedEmployee;
-		If OldEmployee = NewEmployeeRef Then
-			CommitTransaction();
-			Return True;
+		If OldEmployee <> NewEmployeeRef Then
+			DemandObj.AssignedEmployee = NewEmployeeRef;
+			DemandObj.Write();
+			AccessControlService.WriteBusinessAudit(
+				"TransferDemand",
+				DemandRef,
+				StrTemplate("Chuyển từ [%1] sang [%2]. %3", String(OldEmployee), String(NewEmployeeRef), TrimAll(String(Reason))));
 		EndIf;
 
-		DemandObj.AssignedEmployee = NewEmployeeRef;
-		DemandObj.Write();
-
 		CustomerCareService.RefreshOpenTaskOwners(DemandRef, NewEmployeeRef);
-
-		AccessControlService.WriteBusinessAudit(
-			"TransferDemand",
-			DemandRef,
-			StrTemplate("Chuyển từ [%1] sang [%2]. %3", String(OldEmployee), String(NewEmployeeRef), TrimAll(String(Reason))));
 
 		CommitTransaction();
 		Return True;

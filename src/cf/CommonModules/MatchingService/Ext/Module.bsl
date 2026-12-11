@@ -211,7 +211,14 @@ Procedure SaveMatchingResult(DemandRef, VehicleRef, ScoreResult, PriceSnapshot, 
 		RecordManager.TriggerRef = TriggerRef;
 	EndIf;
 
-	RecordManager.Write();
+	SetPrivilegedMode(True);
+	Try
+		RecordManager.Write();
+	Except
+		SetPrivilegedMode(False);
+		Raise;
+	EndTry;
+	SetPrivilegedMode(False);
 
 EndProcedure
 
@@ -667,7 +674,14 @@ Procedure MarkDemandSuggestionsIneligible(DemandRef, ExcludeVehicles = Undefined
 		If ValueIsFilled(TriggerRef) Then
 			RecordManager.TriggerRef = TriggerRef;
 		EndIf;
-		RecordManager.Write();
+		SetPrivilegedMode(True);
+		Try
+			RecordManager.Write();
+		Except
+			SetPrivilegedMode(False);
+			Raise;
+		EndTry;
+		SetPrivilegedMode(False);
 	EndDo;
 
 EndProcedure
