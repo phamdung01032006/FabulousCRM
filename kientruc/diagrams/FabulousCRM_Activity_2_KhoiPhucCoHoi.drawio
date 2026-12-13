@@ -1,0 +1,40 @@
+<mxfile host="Electron">
+  <diagram id="FabulousCRM_Activity_2_KhoiPhucCoHoi.drawio" name="Activity Diagram 2: Chăm sóc khách hàng và Khôi phục cơ hội thay thế">
+    <mxGraphModel dx="1040" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="act_title" parent="1" style="text;html=0;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=22;fontFamily=Times New Roman;fontStyle=1;" value="Activity Diagram 2: Chăm sóc khách hàng và Khôi phục cơ hội thay thế" vertex="1"><mxGeometry height="40" width="940" x="20" y="10" as="geometry" /></mxCell>
+        <mxCell id="lane_sys2" parent="1" style="shape=swimlane;whiteSpace=wrap;html=0;startSize=38;fontSize=19;fontFamily=Times New Roman;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.5;" value="Hệ thống Fabulous CRM" vertex="1"><mxGeometry height="780" width="520" x="20" y="60" as="geometry" /></mxCell>
+        <mxCell id="lane_tv2" parent="1" style="shape=swimlane;whiteSpace=wrap;html=0;startSize=38;fontSize=19;fontFamily=Times New Roman;fontStyle=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.5;" value="Tư vấn viên (SalesConsultant)" vertex="1"><mxGeometry height="780" width="420" x="540" y="60" as="geometry" /></mxCell>
+        <mxCell id="a2_start" parent="lane_sys2" style="shape=ellipse;fillColor=#000000;strokeColor=#000000;" value="" vertex="1"><mxGeometry height="28" width="28" x="245" y="55" as="geometry" /></mxCell>
+        <mxCell id="a2_ev" parent="lane_sys2" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontFamily=Times New Roman;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="Phát sinh sự kiện xe mất khả dụng
+(Đặt cọc / Bán xong / Tạm ngưng)" vertex="1"><mxGeometry height="66" width="330" x="95" y="115" as="geometry" /></mxCell>
+        <mxCell id="a2_qry" parent="lane_sys2" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontFamily=Times New Roman;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="Truy vấn các nhu cầu khác đang giữ
+RelationStatus = Interested với xe này" vertex="1"><mxGeometry height="68" width="330" x="95" y="215" as="geometry" /></mxCell>
+        <mxCell id="a2_close" parent="lane_sys2" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontFamily=Times New Roman;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="Đóng quan hệ cũ (Closed) &amp; quét tìm xe
+Available thay thế qua MatchingService" vertex="1"><mxGeometry height="68" width="350" x="85" y="320" as="geometry" /></mxCell>
+        <mxCell id="a2_dec" parent="lane_sys2" style="rhombus;whiteSpace=wrap;html=0;fontSize=16;fontFamily=Times New Roman;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="Tìm thấy xe thay thế?" vertex="1"><mxGeometry height="82" width="190" x="165" y="425" as="geometry" /></mxCell>
+        <mxCell id="a2_rep" parent="lane_sys2" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontFamily=Times New Roman;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="Sinh Caretask gợi ý xe
+(Reason = ReplacementVehicle)" vertex="1"><mxGeometry height="66" width="220" x="25" y="545" as="geometry" /></mxCell>
+        <mxCell id="a2_rec" parent="lane_sys2" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontFamily=Times New Roman;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="Sinh Caretask xác nhận lại
+(Reason = ReconfirmDemand)" vertex="1"><mxGeometry height="66" width="220" x="275" y="545" as="geometry" /></mxCell>
+        <mxCell id="a2_do" parent="lane_tv2" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontFamily=Times New Roman;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="Nhận nhiệm vụ trên Dashboard,
+liên hệ khách &amp; tạo CareActivities" vertex="1"><mxGeometry height="70" width="290" x="65" y="545" as="geometry" /></mxCell>
+        <mxCell id="a2_done" parent="lane_tv2" style="rounded=1;whiteSpace=wrap;html=0;fontSize=16;fontFamily=Times New Roman;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;" value="Cập nhật kết quả xử lý (Result)
+và hoàn thành Caretask (Completed)" vertex="1"><mxGeometry height="68" width="290" x="65" y="650" as="geometry" /></mxCell>
+        <mxCell id="a2_end" parent="lane_tv2" style="ellipse;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1"><mxGeometry height="28" width="28" x="195" y="738" as="geometry" /></mxCell>
+        <mxCell id="e_0" edge="1" parent="1" source="a2_start" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_ev" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_1" edge="1" parent="1" source="a2_ev" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_qry" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_2" edge="1" parent="1" source="a2_qry" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_close" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_3" edge="1" parent="1" source="a2_close" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_dec" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_4" edge="1" parent="1" source="a2_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_rep" value="[Có]"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_5" edge="1" parent="1" source="a2_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_rec" value="[Không]"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_6" edge="1" parent="1" source="a2_rep" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_do" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_7" edge="1" parent="1" source="a2_rec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_do" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_8" edge="1" parent="1" source="a2_do" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_done" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e_9" edge="1" parent="1" source="a2_done" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=0;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontFamily=Times New Roman;" target="a2_end" value=""><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
