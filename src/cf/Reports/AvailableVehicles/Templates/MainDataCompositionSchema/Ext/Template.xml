@@ -83,7 +83,7 @@ FROM
 		</valueType>
 		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
 		<useRestriction>true</useRestriction>
-		<expression>CurrentDate()</expression>
+		<expression>CurrentSessionDate()</expression>
 	</parameter>
 	<parameter>
 		<name>Period</name>

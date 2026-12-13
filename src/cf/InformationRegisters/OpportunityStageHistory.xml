@@ -36,7 +36,7 @@
 			<Synonym>
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Opportunity stage history</v8:content>
+					<v8:content>Lịch sử chuyển giai đoạn</v8:content>
 				</v8:item>
 			</Synonym>
 			<Comment/>
@@ -70,7 +70,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>From stage</v8:content>
+							<v8:content>Từ giai đoạn</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -109,7 +109,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>To stage</v8:content>
+							<v8:content>Sang giai đoạn</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -148,7 +148,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Changed by</v8:content>
+							<v8:content>Người thay đổi</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -187,7 +187,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Reason</v8:content>
+							<v8:content>Lý do</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -230,7 +230,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Trigger ref</v8:content>
+							<v8:content>Chứng từ kích hoạt</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -272,7 +272,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Demand</v8:content>
+							<v8:content>Nhu cầu</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -315,7 +315,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Change no</v8:content>
+							<v8:content>Số thứ tự</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

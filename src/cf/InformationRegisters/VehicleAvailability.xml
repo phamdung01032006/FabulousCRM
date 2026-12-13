@@ -70,7 +70,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Status</v8:content>
+							<v8:content>Trạng thái</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -109,7 +109,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>List price</v8:content>
+							<v8:content>Giá niêm yết</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -153,7 +153,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Release date</v8:content>
+							<v8:content>Ngày mở bán</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -195,7 +195,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Changed by</v8:content>
+							<v8:content>Người cập nhật</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -234,7 +234,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Vehicle</v8:content>
+							<v8:content>Xe</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

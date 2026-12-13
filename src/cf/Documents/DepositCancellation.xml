@@ -89,7 +89,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Base deposit</v8:content>
+							<v8:content>Phiếu đặt cọc gốc</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -128,7 +128,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Reason</v8:content>
+							<v8:content>Lý do hủy cọc</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -171,7 +171,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Settlement reference</v8:content>
+							<v8:content>Tham chiếu xử lý tiền</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -214,7 +214,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Settlement confirmed</v8:content>
+							<v8:content>Đã xác nhận xử lý tiền</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -253,7 +253,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Demand continues</v8:content>
+							<v8:content>Khách tiếp tục nhu cầu</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -292,7 +292,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Loss reason</v8:content>
+							<v8:content>Lý do thất bại</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -331,7 +331,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Release again</v8:content>
+							<v8:content>Mở bán lại xe</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -370,7 +370,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Confirmed by</v8:content>
+							<v8:content>Người xác nhận</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -409,7 +409,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Confirmed at</v8:content>
+							<v8:content>Thời điểm xác nhận</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

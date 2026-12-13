@@ -23,7 +23,7 @@
 			<UseStandardCommands>true</UseStandardCommands>
 			<DefaultForm/>
 			<AuxiliaryForm/>
-			<MainDataCompositionSchema>Report.ConversionFunnel.Template.MainDataCompositionSchema</MainDataCompositionSchema>
+			<MainDataCompositionSchema>Report.ConversionFunnel.Template.MainDataCompositionSchema1</MainDataCompositionSchema>
 			<DefaultSettingsForm/>
 			<AuxiliarySettingsForm/>
 			<DefaultVariantForm/>
@@ -35,6 +35,7 @@
 		</Properties>
 		<ChildObjects>
 			<Template>MainDataCompositionSchema</Template>
+			<Template>MainDataCompositionSchema1</Template>
 		</ChildObjects>
 	</Report>
 </MetaDataObject>

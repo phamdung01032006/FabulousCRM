@@ -36,7 +36,7 @@
 			<Synonym>
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Business audit</v8:content>
+					<v8:content>Nhật ký nghiệp vụ</v8:content>
 				</v8:item>
 			</Synonym>
 			<Comment/>
@@ -70,7 +70,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Actor</v8:content>
+							<v8:content>Người thực hiện</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -109,7 +109,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Action</v8:content>
+							<v8:content>Hành động</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -152,7 +152,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Object presentation</v8:content>
+							<v8:content>Đối tượng</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -195,7 +195,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Details</v8:content>
+							<v8:content>Chi tiết</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -238,7 +238,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Entity ref</v8:content>
+							<v8:content>Tham chiếu đối tượng</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -286,7 +286,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Event key</v8:content>
+							<v8:content>Mã sự kiện</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

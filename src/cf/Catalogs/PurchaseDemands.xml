@@ -1149,7 +1149,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Demand revision</v8:content>
+							<v8:content>Phiên bản tiêu chí</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -1204,7 +1204,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Accepted models</v8:content>
+							<v8:content>Dòng xe chấp nhận</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

@@ -81,12 +81,13 @@
 	Caretasks.DeletionMark AS DeletionMark,
 	CASE
 		WHEN Caretasks.Status IN (VALUE(Enum.TaskStatus.Pending), VALUE(Enum.TaskStatus.InProgress))
-				AND Caretasks.DueAt &gt;= &amp;CurrentDateTime
+				AND (Caretasks.DueAt = DATETIME(1, 1, 1) OR Caretasks.DueAt &gt;= &amp;CurrentDateTime)
 			THEN 1
 		ELSE 0
 	END AS OpenCount,
 	CASE
 		WHEN Caretasks.Status IN (VALUE(Enum.TaskStatus.Pending), VALUE(Enum.TaskStatus.InProgress))
+				AND Caretasks.DueAt &lt;&gt; DATETIME(1, 1, 1)
 				AND Caretasks.DueAt &lt; &amp;CurrentDateTime
 			THEN 1
 		ELSE 0
@@ -100,7 +101,7 @@ FROM
 	Catalog.Caretasks AS Caretasks
 WHERE
 	NOT Caretasks.DeletionMark
-	AND Caretasks.Status &lt;&gt; &amp;Cancelled</query>
+	AND Caretasks.Status &lt;&gt; VALUE(Enum.TaskStatus.Cancelled)</query>
 	</dataSet>
 	<totalField>
 		<dataPath>OpenCount</dataPath>
@@ -130,21 +131,7 @@ WHERE
 		</valueType>
 		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
 		<useRestriction>true</useRestriction>
-		<expression>CurrentDate()</expression>
-	</parameter>
-	<parameter>
-		<name>Cancelled</name>
-		<title xsi:type="v8:LocalStringType">
-			<v8:item>
-				<v8:lang>en</v8:lang>
-				<v8:content>Cancelled</v8:content>
-			</v8:item>
-		</title>
-		<valueType>
-			<v8:Type xmlns:d4p1="http://v8.1c.ru/8.1/data/enterprise/current-config">d4p1:EnumRef.TaskStatus</v8:Type>
-		</valueType>
-		<value xsi:nil="true"/>
-		<useRestriction>true</useRestriction>
+		<expression>CurrentSessionDate()</expression>
 	</parameter>
 	<settingsVariant>
 		<dcsset:name>Default</dcsset:name>
@@ -157,13 +144,6 @@ WHERE
 					<dcsset:right xsi:type="dcscor:DesignTimeValue">Enum.TaskStatus.Cancelled</dcsset:right>
 				</dcsset:item>
 			</dcsset:filter>
-			<dcsset:dataParameters>
-				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
-					<dcscor:use>false</dcscor:use>
-					<dcscor:parameter>Cancelled</dcscor:parameter>
-					<dcscor:value xsi:nil="true"/>
-				</dcscor:item>
-			</dcsset:dataParameters>
 			<dcsset:outputParameters>
 				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 					<dcscor:parameter>AppearanceTemplate</dcscor:parameter>

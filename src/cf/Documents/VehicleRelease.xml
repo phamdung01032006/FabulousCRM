@@ -86,7 +86,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Vehicle</v8:content>
+							<v8:content>Xe</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -125,7 +125,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Action</v8:content>
+							<v8:content>Thao tác</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -164,7 +164,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>List price</v8:content>
+							<v8:content>Giá niêm yết</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -208,7 +208,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Papers confirmed</v8:content>
+							<v8:content>Đã xác nhận hồ sơ</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -247,7 +247,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Performed by</v8:content>
+							<v8:content>Người thực hiện</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -286,7 +286,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Reason</v8:content>
+							<v8:content>Lý do</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

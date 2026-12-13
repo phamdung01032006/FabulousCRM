@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>DataSource1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>DataSet1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>TotalDemands</dataPath>
+			<field>TotalDemands</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Total demands</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>StageOrder</dataPath>
+			<field>StageOrder</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Stage order</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Demand</dataPath>
+			<field>Demand</field>
+			<role>
+				<dcscom:dimension>true</dcscom:dimension>
+			</role>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>StageName</dataPath>
+			<field>StageName</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Stage name</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>DataSource1</dataSource>
+		<query>SELECT
+	COUNT(DISTINCT Demands.Ref) AS TotalDemands
+INTO TotalDemandsTemp
+FROM
+	Catalog.PurchaseDemands AS Demands
+WHERE
+	NOT Demands.DeletionMark
+;
+
+////////////////////////////////////////////////////////////////////////////////
+SELECT
+	1 AS StageOrder,
+	"1. Tiếp nhận" AS StageName,
+	PurchaseDemands.Ref AS Demand
+INTO FunnelDataTemp
+FROM
+	Catalog.PurchaseDemands AS PurchaseDemands
+WHERE
+	NOT PurchaseDemands.DeletionMark
+
+UNION ALL
+
+SELECT
+	2,
+	"2. Tư vấn",
+	History.Demand
+FROM
+	InformationRegister.OpportunityStageHistory AS History
+WHERE
+	NOT History.Demand.DeletionMark
+	AND History.ToStage = VALUE(Enum.DemandStatus.Consulting)
+
+UNION ALL
+
+SELECT
+	3,
+	"3. Xem xe",
+	Activities.Demand
+FROM
+	Catalog.CareActivities AS Activities
+WHERE
+	NOT Activities.DeletionMark
+	AND NOT Activities.Demand.DeletionMark
+	AND Activities.Type IN (VALUE(Enum.ActivityType.Viewing), VALUE(Enum.ActivityType.TestDrive))
+
+UNION ALL
+
+SELECT
+	4,
+	"4. Thương lượng",
+	History.Demand
+FROM
+	InformationRegister.OpportunityStageHistory AS History
+WHERE
+	NOT History.Demand.DeletionMark
+	AND History.ToStage = VALUE(Enum.DemandStatus.Negotiating)
+
+UNION ALL
+
+SELECT
+	5,
+	"5. Đặt cọc",
+	History.Demand
+FROM
+	InformationRegister.OpportunityStageHistory AS History
+WHERE
+	NOT History.Demand.DeletionMark
+	AND History.ToStage = VALUE(Enum.DemandStatus.Deposited)
+
+UNION ALL
+
+SELECT
+	6,
+	"6. Hoàn tất",
+	History.Demand
+FROM
+	InformationRegister.OpportunityStageHistory AS History
+WHERE
+	NOT History.Demand.DeletionMark
+	AND History.ToStage = VALUE(Enum.DemandStatus.Won)
+;
+
+////////////////////////////////////////////////////////////////////////////////
+SELECT
+	FunnelData.StageOrder AS StageOrder,
+	FunnelData.StageName AS StageName,
+	FunnelData.Demand AS Demand,
+	ISNULL(Totals.TotalDemands, 0) AS TotalDemands
+FROM
+	FunnelDataTemp AS FunnelData
+		LEFT JOIN TotalDemandsTemp AS Totals
+		ON TRUE</query>
+	</dataSet>
+	<calculatedField>
+		<dataPath>ConversionRate</dataPath>
+		<expression>0</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Tỷ lệ chuyển đổi</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<totalField>
+		<dataPath>Demand</dataPath>
+		<expression>Count(Distinct Demand)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>TotalDemands</dataPath>
+		<expression>Max(TotalDemands)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>ConversionRate</dataPath>
+		<expression>CASE WHEN Max(TotalDemands) = 0 THEN 0 ELSE Round(Count(Distinct Demand) * 100 / Max(TotalDemands), 1) END)</expression>
+	</totalField>
+	<settingsVariant>
+		<dcsset:name>Default</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Default</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemField">
+					<dcsset:field>StageName</dcsset:field>
+					<dcsset:orderType>Asc</dcsset:orderType>
+				</dcsset:item>
+			</dcsset:order>
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>AppearanceTemplate</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Sea</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>StageName</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemField">
+						<dcsset:field>StageName</dcsset:field>
+						<dcsset:orderType>Asc</dcsset:orderType>
+					</dcsset:item>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>StageName</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Demand</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>ConversionRate</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:StructureItemChart">
+				<dcsset:point>
+					<dcsset:groupItems>
+						<dcsset:item xsi:type="dcsset:GroupItemField">
+							<dcsset:field>StageName</dcsset:field>
+							<dcsset:groupType>Items</dcsset:groupType>
+							<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+							<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+							<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+						</dcsset:item>
+					</dcsset:groupItems>
+					<dcsset:order>
+						<dcsset:item xsi:type="dcsset:OrderItemField">
+							<dcsset:field>StageName</dcsset:field>
+							<dcsset:orderType>Asc</dcsset:orderType>
+						</dcsset:item>
+					</dcsset:order>
+					<dcsset:selection>
+						<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+					</dcsset:selection>
+				</dcsset:point>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Demand</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:outputParameters>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>ChartType</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:ChartType">Funnel</dcscor:value>
+					</dcscor:item>
+				</dcsset:outputParameters>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

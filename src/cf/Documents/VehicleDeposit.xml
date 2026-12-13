@@ -87,7 +87,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Demand</v8:content>
+							<v8:content>Nhu cầu mua xe</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -126,7 +126,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Customer</v8:content>
+							<v8:content>Khách hàng</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -165,7 +165,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Vehicle</v8:content>
+							<v8:content>Xe</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -204,7 +204,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Consultant</v8:content>
+							<v8:content>Nhân viên tư vấn</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -243,7 +243,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Agreed price</v8:content>
+							<v8:content>Giá thỏa thuận</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -287,7 +287,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Deposit amount</v8:content>
+							<v8:content>Số tiền đặt cọc</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -331,7 +331,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Min deposit applied</v8:content>
+							<v8:content>Mức cọc tối thiểu áp dụng</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -375,7 +375,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Expires on</v8:content>
+							<v8:content>Hạn đặt cọc</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -417,7 +417,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Payment evidence</v8:content>
+							<v8:content>Chứng từ thanh toán</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -460,7 +460,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Money confirmed</v8:content>
+							<v8:content>Đã xác nhận nhận tiền?</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -499,7 +499,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Created by</v8:content>
+							<v8:content>Người lập</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -538,7 +538,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Confirmed by</v8:content>
+							<v8:content>Người xác nhận</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -577,7 +577,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Confirmed at</v8:content>
+							<v8:content>Thời điểm xác nhận</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -619,7 +619,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Note</v8:content>
+							<v8:content>Ghi chú</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

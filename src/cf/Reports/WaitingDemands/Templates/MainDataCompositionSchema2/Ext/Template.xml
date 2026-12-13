@@ -75,7 +75,8 @@
 FROM
 	Catalog.PurchaseDemands AS PurchaseDemands
 WHERE
-	NOT PurchaseDemands.DeletionMark</query>
+	NOT PurchaseDemands.DeletionMark
+	AND PurchaseDemands.Stage NOT IN (VALUE(Enum.DemandStatus.Won), VALUE(Enum.DemandStatus.Lost))</query>
 	</dataSet>
 	<totalField>
 		<dataPath>Demand</dataPath>
@@ -97,7 +98,7 @@ WHERE
 		</valueType>
 		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
 		<useRestriction>true</useRestriction>
-		<expression>CurrentDate()</expression>
+		<expression>CurrentSessionDate()</expression>
 		<use>Always</use>
 	</parameter>
 	<settingsVariant>

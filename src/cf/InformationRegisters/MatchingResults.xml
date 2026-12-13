@@ -36,7 +36,7 @@
 			<Synonym>
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Matching results</v8:content>
+					<v8:content>Kết quả đối sánh</v8:content>
 				</v8:item>
 			</Synonym>
 			<Comment/>
@@ -70,7 +70,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Score</v8:content>
+							<v8:content>Tổng điểm</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -114,7 +114,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Price points</v8:content>
+							<v8:content>Điểm giá</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -158,7 +158,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Variant points</v8:content>
+							<v8:content>Điểm phiên bản</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -202,7 +202,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Color points</v8:content>
+							<v8:content>Điểm màu</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -246,7 +246,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Year points</v8:content>
+							<v8:content>Điểm năm</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -290,7 +290,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Mileage points</v8:content>
+							<v8:content>Điểm số km</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -334,7 +334,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Applied weight</v8:content>
+							<v8:content>Tổng trọng số</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -378,7 +378,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Eligible</v8:content>
+							<v8:content>Khả dụng</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -417,7 +417,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Relation status</v8:content>
+							<v8:content>Trạng thái quan hệ</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -456,7 +456,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Price snapshot</v8:content>
+							<v8:content>Giá tại thời điểm đối sánh</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -500,7 +500,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Demand revision</v8:content>
+							<v8:content>Phiên bản nhu cầu</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -544,7 +544,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Detected at</v8:content>
+							<v8:content>Thời điểm phát hiện</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -586,7 +586,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Calculated at</v8:content>
+							<v8:content>Thời điểm tính</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -628,7 +628,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Explanation</v8:content>
+							<v8:content>Giải thích điểm</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -671,7 +671,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Trigger ref</v8:content>
+							<v8:content>Chứng từ kích hoạt</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -713,7 +713,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Demand</v8:content>
+							<v8:content>Nhu cầu</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -756,7 +756,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Vehicle</v8:content>
+							<v8:content>Xe</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>

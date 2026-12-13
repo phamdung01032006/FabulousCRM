@@ -85,7 +85,7 @@ FROM
 	</totalField>
 	<totalField>
 		<dataPath>VehiclesSold</dataPath>
-		<expression>Count(Distinct VehiclesSold)</expression>
+		<expression>Sum(VehiclesSold)</expression>
 	</totalField>
 	<parameter>
 		<name>BeginOfPeriod</name>

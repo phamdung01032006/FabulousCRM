@@ -1,0 +1,301 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<DataCompositionSchema xmlns="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcscom="http://v8.1c.ru/8.1/data-composition-system/common" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<dataSource>
+		<name>DataSource1</name>
+		<dataSourceType>Local</dataSourceType>
+	</dataSource>
+	<dataSet xsi:type="DataSetQuery">
+		<name>DataSet1</name>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Vehicle</dataPath>
+			<field>Vehicle</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Model</dataPath>
+			<field>Model</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>EvaluatedTasks</dataPath>
+			<field>EvaluatedTasks</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Evaluated tasks</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Source</dataPath>
+			<field>Source</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Demand</dataPath>
+			<field>Demand</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>Consultant</dataPath>
+			<field>Consultant</field>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>OpenDemands</dataPath>
+			<field>OpenDemands</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open demands</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>OverdueTasks</dataPath>
+			<field>OverdueTasks</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Overdue tasks</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>OnTimeTasks</dataPath>
+			<field>OnTimeTasks</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>On time tasks</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>VehiclesSold</dataPath>
+			<field>VehiclesSold</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Vehicles sold</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>SalesAmount</dataPath>
+			<field>SalesAmount</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Sales amount</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<dataSource>DataSource1</dataSource>
+		<query>SELECT
+	Demands.AssignedEmployee AS Employee,
+	COUNT(Demands.Ref) AS OpenDemands
+INTO TempDemands
+FROM
+	Catalog.PurchaseDemands AS Demands
+WHERE
+	NOT Demands.DeletionMark
+	AND Demands.Stage &lt;&gt; VALUE(Enum.DemandStatus.Won)
+	AND Demands.Stage &lt;&gt; VALUE(Enum.DemandStatus.Lost)
+GROUP BY
+	Demands.AssignedEmployee
+;
+
+////////////////////////////////////////////////////////////////////////////////
+SELECT
+	Tasks.AssignedEmployee AS Employee,
+	SUM(CASE
+		WHEN Tasks.Status IN (VALUE(Enum.TaskStatus.Pending), VALUE(Enum.TaskStatus.InProgress))
+			AND Tasks.DueAt &lt; &amp;CurrentDate
+		THEN 1
+		ELSE 0
+	END) AS OverdueTasks,
+	SUM(CASE
+		WHEN Tasks.Status = VALUE(Enum.TaskStatus.Completed)
+			AND (Tasks.DueAt = DATETIME(1, 1, 1) OR Tasks.CompletedAt &lt;= Tasks.DueAt)
+		THEN 1
+		ELSE 0
+	END) AS OnTimeTasks,
+	SUM(CASE
+		WHEN Tasks.Status = VALUE(Enum.TaskStatus.Completed)
+			OR (Tasks.Status IN (VALUE(Enum.TaskStatus.Pending), VALUE(Enum.TaskStatus.InProgress))
+				AND Tasks.DueAt &lt;&gt; DATETIME(1, 1, 1)
+				AND Tasks.DueAt &lt; &amp;CurrentDate)
+		THEN 1
+		ELSE 0
+	END) AS EvaluatedTasks
+INTO TempTasks
+FROM
+	Catalog.Caretasks AS Tasks
+WHERE
+	NOT Tasks.DeletionMark
+GROUP BY
+	Tasks.AssignedEmployee
+;
+
+////////////////////////////////////////////////////////////////////////////////
+SELECT
+	Sales.Consultant AS Employee,
+	SUM(Sales.VehiclesSoldTurnover) AS VehiclesSold,
+	SUM(Sales.SalesAmountTurnover) AS SalesAmount
+INTO TempSales
+FROM
+	AccumulationRegister.SalesResults.Turnovers(, , ) AS Sales
+GROUP BY
+	Sales.Consultant
+;
+
+////////////////////////////////////////////////////////////////////////////////
+SELECT
+	Employees.Ref AS Consultant,
+	ISNULL(D.OpenDemands, 0) AS OpenDemands,
+	ISNULL(T.OverdueTasks, 0) AS OverdueTasks,
+	ISNULL(T.OnTimeTasks, 0) AS OnTimeTasks,
+	ISNULL(T.EvaluatedTasks, 0) AS EvaluatedTasks,
+	ISNULL(S.VehiclesSold, 0) AS VehiclesSold,
+	ISNULL(S.SalesAmount, 0) AS SalesAmount
+FROM
+	Catalog.Employees AS Employees
+		LEFT JOIN TempDemands AS D
+		ON Employees.Ref = D.Employee
+		LEFT JOIN TempTasks AS T
+		ON Employees.Ref = T.Employee
+		LEFT JOIN TempSales AS S
+		ON Employees.Ref = S.Employee
+WHERE
+	NOT Employees.DeletionMark
+	AND Employees.Active = TRUE
+	AND Employees.CanOwnDemand = TRUE</query>
+	</dataSet>
+	<calculatedField>
+		<dataPath>OnTimeRate</dataPath>
+		<expression>0</expression>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Tỉ lệ đúng hạn</v8:content>
+			</v8:item>
+		</title>
+	</calculatedField>
+	<totalField>
+		<dataPath>OpenDemands</dataPath>
+		<expression>Sum(OpenDemands)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>OverdueTasks</dataPath>
+		<expression>Sum(OverdueTasks)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>VehiclesSold</dataPath>
+		<expression>Sum(VehiclesSold)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>SalesAmount</dataPath>
+		<expression>Sum(SalesAmount)</expression>
+	</totalField>
+	<totalField>
+		<dataPath>OnTimeRate</dataPath>
+		<expression>CASE WHEN Sum(EvaluatedTasks) = 0 THEN NULL ELSE Round(Sum(OnTimeTasks) * 100 / Sum(EvaluatedTasks), 1) END)</expression>
+	</totalField>
+	<parameter>
+		<name>CurrentDate</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Current date</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>true</useRestriction>
+		<expression>CurrentSessionDate()</expression>
+	</parameter>
+	<parameter>
+		<name>BeginOfPeriod</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Begin of period</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<parameter>
+		<name>EndOfPeriod</name>
+		<title xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>End of period</v8:content>
+			</v8:item>
+		</title>
+		<valueType>
+			<v8:Type>xs:dateTime</v8:Type>
+			<v8:DateQualifiers>
+				<v8:DateFractions>DateTime</v8:DateFractions>
+			</v8:DateQualifiers>
+		</valueType>
+		<value xsi:type="xs:dateTime">0001-01-01T00:00:00</value>
+		<useRestriction>false</useRestriction>
+	</parameter>
+	<settingsVariant>
+		<dcsset:name>Default</dcsset:name>
+		<dcsset:presentation xsi:type="xs:string">Default</dcsset:presentation>
+		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:outputParameters>
+				<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+					<dcscor:parameter>AppearanceTemplate</dcscor:parameter>
+					<dcscor:value xsi:type="xs:string">Sea</dcscor:value>
+				</dcscor:item>
+			</dcsset:outputParameters>
+			<dcsset:item xsi:type="dcsset:StructureItemGroup">
+				<dcsset:groupItems>
+					<dcsset:item xsi:type="dcsset:GroupItemField">
+						<dcsset:field>Consultant</dcsset:field>
+						<dcsset:groupType>Items</dcsset:groupType>
+						<dcsset:periodAdditionType>None</dcsset:periodAdditionType>
+						<dcsset:periodAdditionBegin xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionBegin>
+						<dcsset:periodAdditionEnd xsi:type="xs:dateTime">0001-01-01T00:00:00</dcsset:periodAdditionEnd>
+					</dcsset:item>
+				</dcsset:groupItems>
+				<dcsset:order>
+					<dcsset:item xsi:type="dcsset:OrderItemField">
+						<dcsset:field>SalesAmount</dcsset:field>
+						<dcsset:orderType>Desc</dcsset:orderType>
+					</dcsset:item>
+				</dcsset:order>
+				<dcsset:selection>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>Consultant</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>OpenDemands</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>OverdueTasks</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>OnTimeRate</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>VehiclesSold</dcsset:field>
+					</dcsset:item>
+					<dcsset:item xsi:type="dcsset:SelectedItemField">
+						<dcsset:field>SalesAmount</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+			</dcsset:item>
+		</dcsset:settings>
+	</settingsVariant>
+</DataCompositionSchema>

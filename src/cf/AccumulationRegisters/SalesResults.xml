@@ -55,7 +55,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>VehiclesSold</v8:content>
+							<v8:content>Số xe bán</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -95,7 +95,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Sales amount</v8:content>
+							<v8:content>Doanh số</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -135,7 +135,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Vehicle</v8:content>
+							<v8:content>Xe</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -173,7 +173,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Demand</v8:content>
+							<v8:content>Nhu cầu</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -211,7 +211,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Consultant</v8:content>
+							<v8:content>Nhân viên tư vấn</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -249,7 +249,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Model</v8:content>
+							<v8:content>Dòng xe</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
@@ -287,7 +287,7 @@
 					<Synonym>
 						<v8:item>
 							<v8:lang>en</v8:lang>
-							<v8:content>Source</v8:content>
+							<v8:content>Nguồn khách</v8:content>
 						</v8:item>
 					</Synonym>
 					<Comment/>
