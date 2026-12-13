@@ -1,102 +1,102 @@
-#If Server Or ThickClientOrdinaryApplication Or ExternalConnection Then
+﻿#If Server Or ThickClientOrdinaryApplication Or ExternalConnection Then
 
 #Region EventHandlers
 
 // Điền giá trị mặc định khi tạo hồ sơ xe mới.
 //
 Procedure Filling(FillingData, FillingText, StandardProcessing)
-	
-	If NOT ValueIsFilled(IntakeDate) Then
+
+	If Not ValueIsFilled(IntakeDate) Then
 		IntakeDate = BegOfDay(CurrentSessionDate());
 	EndIf;
-	
-	If NOT ValueIsFilled(Transmission) Then
+
+	If Not ValueIsFilled(Transmission) Then
 		Transmission = Enums.TransmissionType.Automatic;
 	EndIf;
-	
+
 EndProcedure
 
 // Kiểm tra VIN, thông số xe (V02) và kiểm soát sửa hồ sơ theo trạng thái kinh doanh (V03).
 //
 Procedure BeforeWrite(Cancel)
-	
+
 	If DataExchange.Load Then
 		Return;
 	EndIf;
-	
-	If NOT AccessControlService.CheckVehicleEditor() Then
+
+	If Not AccessControlService.CheckVehicleEditor() Then
 		Cancel = True;
 		Return;
 	EndIf;
-	
+
 	// V02: Chuẩn hóa và kiểm tra định dạng VIN
 	NormalizedVIN = Upper(StrReplace(TrimAll(String(VIN)), " ", ""));
-	If NOT IsValidVIN(NormalizedVIN) Then
+	If Not IsValidVIN(NormalizedVIN) Then
 		ShowFieldError("VIN", "Số VIN phải gồm đúng 17 ký tự chữ in hoa (A-Z) và chữ số (0-9).");
 		Cancel = True;
 		Return;
 	EndIf;
 	VIN = NormalizedVIN;
-	
+
 	// Khóa bảng Vehicles để chống trùng VIN đồng thời
 	Lock = New DataLock;
 	LockItem = Lock.Add("Catalog.Vehicles");
 	LockItem.Mode = DataLockMode.Exclusive;
 	Lock.Lock();
-	
+
 	If IsDuplicateVIN(NormalizedVIN, Ref) Then
 		ShowFieldError("VIN", StrTemplate("Số VIN '%1' đã tồn tại trong hệ thống.", NormalizedVIN));
 		Cancel = True;
 		Return;
 	EndIf;
-	
+
 	// Kiểm tra thông số kỹ thuật cơ bản
-	If NOT ValueIsFilled(Model) Then
+	If Not ValueIsFilled(Model) Then
 		ShowFieldError("Model", "Vui lòng chọn Dòng xe (Model).");
 		Cancel = True;
 		Return;
 	EndIf;
-	
-	If ValueIsFilled(Variant) AND NOT IsVariantBelongsToModel(Variant, Model) Then
+
+	If ValueIsFilled(Variant) And Not IsVariantBelongsToModel(Variant, Model) Then
 		ShowFieldError("Variant", "Phiên bản (Variant) không thuộc Dòng xe (Model) đã chọn.");
 		Cancel = True;
 		Return;
 	EndIf;
-	
+
 	CurrentYear = Year(CurrentSessionDate());
-	If ProductionYear < 1980 OR ProductionYear > CurrentYear Then
+	If ProductionYear < 1980 Or ProductionYear > CurrentYear Then
 		ShowFieldError("ProductionYear", StrTemplate("Năm sản xuất phải nằm trong khoảng 1980 - %1.", CurrentYear));
 		Cancel = True;
 		Return;
 	EndIf;
-	
+
 	If Mileage < 0 Then
 		ShowFieldError("Mileage", "Số km (Mileage) không được âm.");
 		Cancel = True;
 		Return;
 	EndIf;
-	
+
 	If SeatCount <= 0 Then
 		ShowFieldError("SeatCount", "Số chỗ ngồi (SeatCount) phải lớn hơn 0.");
 		Cancel = True;
 		Return;
 	EndIf;
-	
-	If NOT ValueIsFilled(Transmission) OR Transmission = Enums.TransmissionType.Any Then
+
+	If Not ValueIsFilled(Transmission) Or Transmission = Enums.TransmissionType.Any Then
 		ShowFieldError("Transmission", "Hộp số của xe phải là Số sàn (Manual) hoặc Số tự động (Automatic).");
 		Cancel = True;
 		Return;
 	EndIf;
-	
+
 	// V03: Kiểm soát sửa hồ sơ xe theo trạng thái hiện hành trong VehicleAvailability
-	If NOT IsNew() Then
+	If Not IsNew() Then
 		CurrentState = SalesValidationService.GetVehicleState(Ref);
 		If CurrentState.Status = Enums.VehicleStatus.Reserved
-			OR CurrentState.Status = Enums.VehicleStatus.Sold Then
+			Or CurrentState.Status = Enums.VehicleStatus.Sold Then
 			If HasProtectedFieldsChanged() Then
 				ShowFieldError("VIN", StrTemplate(
-						"Xe đang ở trạng thái %1, bị khóa sửa dữ liệu định danh và thông số giao dịch.",
-						String(CurrentState.Status)));
+					"Xe đang ở trạng thái %1, bị khóa sửa dữ liệu định danh và thông số giao dịch.",
+					String(CurrentState.Status)));
 				Cancel = True;
 				Return;
 			EndIf;
@@ -109,7 +109,7 @@ Procedure BeforeWrite(Cancel)
 			EndIf;
 		EndIf;
 	EndIf;
-	
+
 EndProcedure
 
 #EndRegion
@@ -117,106 +117,106 @@ EndProcedure
 #Region Private
 
 Function IsValidVIN(NormalizedVIN)
-	
+
 	If StrLen(NormalizedVIN) <> 17 Then
 		Return False;
 	EndIf;
-	
+
 	AllowedChars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 	For Index = 1 To 17 Do
 		If Find(AllowedChars, Mid(NormalizedVIN, Index, 1)) = 0 Then
 			Return False;
 		EndIf;
 	EndDo;
-	
+
 	Return True;
-	
+
 EndFunction
 
 Function IsDuplicateVIN(NormalizedVIN, CurrentRef)
-	
+
 	Query = New Query;
 	Query.Text =
-		"SELECT TOP 1
-		|	Vehicles.Ref AS Ref
-		|FROM
-		|	Catalog.Vehicles AS Vehicles
-		|WHERE
-		|	Vehicles.VIN = &VIN
-		|	AND Vehicles.Ref <> &CurrentRef
-		|	AND NOT Vehicles.DeletionMark";
+	"SELECT TOP 1
+	|	Vehicles.Ref AS Ref
+	|FROM
+	|	Catalog.Vehicles AS Vehicles
+	|WHERE
+	|	Vehicles.VIN = &VIN
+	|	AND Vehicles.Ref <> &CurrentRef
+	|	AND NOT Vehicles.DeletionMark";
 	Query.SetParameter("VIN", NormalizedVIN);
 	Query.SetParameter("CurrentRef", CurrentRef);
-	
+
 	Selection = Query.Execute().Select();
 	Return Selection.Next();
-	
+
 EndFunction
 
 Function IsVariantBelongsToModel(VariantRef, ModelRef)
-	
+
 	Query = New Query;
 	Query.Text =
-		"SELECT
-		|	Variants.Model AS Model
-		|FROM
-		|	Catalog.VehicleVariants AS Variants
-		|WHERE
-		|	Variants.Ref = &VariantRef";
+	"SELECT
+	|	Variants.Model AS Model
+	|FROM
+	|	Catalog.VehicleVariants AS Variants
+	|WHERE
+	|	Variants.Ref = &VariantRef";
 	Query.SetParameter("VariantRef", VariantRef);
-	
+
 	Selection = Query.Execute().Select();
 	If Selection.Next() Then
 		Return Selection.Model = ModelRef;
 	EndIf;
-	
+
 	Return False;
-	
+
 EndFunction
 
 Function HasProtectedFieldsChanged()
-	
+
 	Query = New Query;
 	Query.Text =
-		"SELECT
-		|	Vehicles.VIN AS VIN,
-		|	Vehicles.Model AS Model,
-		|	Vehicles.Variant AS Variant,
-		|	Vehicles.ProductionYear AS ProductionYear,
-		|	Vehicles.Mileage AS Mileage,
-		|	Vehicles.Transmission AS Transmission,
-		|	Vehicles.SeatCount AS SeatCount,
-		|	Vehicles.Color AS Color
-		|FROM
-		|	Catalog.Vehicles AS Vehicles
-		|WHERE
-		|	Vehicles.Ref = &Ref";
+	"SELECT
+	|	Vehicles.VIN AS VIN,
+	|	Vehicles.Model AS Model,
+	|	Vehicles.Variant AS Variant,
+	|	Vehicles.ProductionYear AS ProductionYear,
+	|	Vehicles.Mileage AS Mileage,
+	|	Vehicles.Transmission AS Transmission,
+	|	Vehicles.SeatCount AS SeatCount,
+	|	Vehicles.Color AS Color
+	|FROM
+	|	Catalog.Vehicles AS Vehicles
+	|WHERE
+	|	Vehicles.Ref = &Ref";
 	Query.SetParameter("Ref", Ref);
-	
+
 	Selection = Query.Execute().Select();
-	If NOT Selection.Next() Then
+	If Not Selection.Next() Then
 		Return False;
 	EndIf;
-	
+
 	Return Selection.VIN <> VIN
-	OR Selection.Model <> Model
-	OR Selection.Variant <> Variant
-	OR Selection.ProductionYear <> ProductionYear
-	OR Selection.Mileage <> Mileage
-	OR Selection.Transmission <> Transmission
-	OR Selection.SeatCount <> SeatCount
-	OR Selection.Color <> Color;
-	
+		Or Selection.Model <> Model
+		Or Selection.Variant <> Variant
+		Or Selection.ProductionYear <> ProductionYear
+		Or Selection.Mileage <> Mileage
+		Or Selection.Transmission <> Transmission
+		Or Selection.SeatCount <> SeatCount
+		Or Selection.Color <> Color;
+
 EndFunction
 
 Procedure ShowFieldError(FieldName, Text)
-	
+
 	Message = New UserMessage;
 	Message.Text = Text;
 	Message.Field = FieldName;
 	Message.SetData(ThisObject);
 	Message.Message();
-	
+
 EndProcedure
 
 #EndRegion

@@ -16,14 +16,14 @@
 			<Synonym>
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Waiting demands</v8:content>
+					<v8:content>Khách hàng đang chờ xe</v8:content>
 				</v8:item>
 			</Synonym>
 			<Comment/>
 			<UseStandardCommands>true</UseStandardCommands>
 			<DefaultForm/>
 			<AuxiliaryForm/>
-			<MainDataCompositionSchema/>
+			<MainDataCompositionSchema>Report.WaitingDemands.Template.MainDataCompositionSchema2</MainDataCompositionSchema>
 			<DefaultSettingsForm/>
 			<AuxiliarySettingsForm/>
 			<DefaultVariantForm/>
@@ -36,6 +36,7 @@
 		<ChildObjects>
 			<Template>MainDataCompositionSchema</Template>
 			<Template>MainDataCompositionSchema1</Template>
+			<Template>MainDataCompositionSchema2</Template>
 		</ChildObjects>
 	</Report>
 </MetaDataObject>

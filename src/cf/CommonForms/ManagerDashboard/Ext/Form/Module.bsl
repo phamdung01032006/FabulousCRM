@@ -1,0 +1,69 @@
+﻿&AtServer
+Procedure OnCreateAtServer(Cancel, StandardProcessing)
+	RefreshDashboardAtServer();
+EndProcedure
+
+&AtClient
+Procedure RefreshDashboard(Command)
+	RefreshDashboardAtServer();
+EndProcedure
+
+&AtServer
+Procedure RefreshDashboardAtServer()
+	Now = CurrentSessionDate();
+	Today = BegOfDay(Now);
+
+	Query = New Query;
+	Query.Text =
+	"SELECT
+	|	SUM(Sales.VehiclesSoldTurnover) AS SoldCount,
+	|	SUM(Sales.SalesAmountTurnover) AS SalesAmount
+	|FROM
+	|	AccumulationRegister.SalesResults.Turnovers(, , ) AS Sales
+	|;
+	|SELECT
+	|	COUNT(Demands.Ref) AS OpenDemands
+	|FROM
+	|	Catalog.PurchaseDemands AS Demands
+	|WHERE
+	|	NOT Demands.DeletionMark
+	|	AND Demands.Stage <> VALUE(Enum.DemandStatus.Won)
+	|	AND Demands.Stage <> VALUE(Enum.DemandStatus.Lost)
+	|;
+	|SELECT
+	|	COUNT(Tasks.Ref) AS OverdueTasks
+	|FROM
+	|	Catalog.Caretasks AS Tasks
+	|WHERE
+	|	NOT Tasks.DeletionMark
+	|	AND Tasks.Status IN (VALUE(Enum.TaskStatus.Pending), VALUE(Enum.TaskStatus.InProgress))
+	|	AND Tasks.DueAt < &Now
+	|;
+	|SELECT
+	|	Res.BaseDeposit AS DepositDoc,
+	|	Res.Vehicle AS Vehicle,
+	|	Dep.Customer AS Customer,
+	|	Dep.ExpiresOn AS ExpiresOn
+	|FROM
+	|	AccumulationRegister.ActiveReservations.Balance(, ) AS Res
+	|		INNER JOIN Document.VehicleDeposit AS Dep
+	|		ON Res.BaseDeposit = Dep.Ref
+	|WHERE
+	|	Res.ReservedQuantityBalance > 0
+	|	AND Dep.ExpiresOn <= &Today";
+	Query.SetParameter("Now", Now);
+	Query.SetParameter("Today", Today);
+
+	Results = Query.ExecuteBatch();
+	S1 = Results[0].Select();
+	KPISoldCount = ?(S1.Next() And ValueIsFilled(S1.SoldCount), S1.SoldCount, 0);
+	KPISalesAmount = ?(ValueIsFilled(S1.SalesAmount), S1.SalesAmount, 0);
+
+	S2 = Results[1].Select();
+	KPIOpenDemands = ?(S2.Next() And ValueIsFilled(S2.OpenDemands), S2.OpenDemands, 0);
+
+	S3 = Results[2].Select();
+	KPIOverdueTasks = ?(S3.Next() And ValueIsFilled(S3.OverdueTasks), S3.OverdueTasks, 0);
+
+	ExpiringDeposits.Load(Results[3].Unload());
+EndProcedure

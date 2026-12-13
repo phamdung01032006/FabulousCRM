@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">OnCreateAtServer</Event>
+	</Events>
+	<ChildItems>
+		<InputField name="Number" id="1">
+			<DataPath>Object.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="NumberContextMenu" id="2"/>
+			<ExtendedTooltip name="NumberExtendedTooltip" id="3"/>
+		</InputField>
+		<InputField name="Date" id="4">
+			<DataPath>Object.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DateContextMenu" id="5"/>
+			<ExtendedTooltip name="DateExtendedTooltip" id="6"/>
+		</InputField>
+		<InputField name="Vehicle" id="7">
+			<DataPath>Object.Vehicle</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="VehicleContextMenu" id="8"/>
+			<ExtendedTooltip name="VehicleExtendedTooltip" id="9"/>
+			<Events>
+				<Event name="OnChange">VehicleOnChange</Event>
+			</Events>
+		</InputField>
+		<InputField name="Action" id="10">
+			<DataPath>Object.Action</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ActionContextMenu" id="11"/>
+			<ExtendedTooltip name="ActionExtendedTooltip" id="12"/>
+		</InputField>
+		<InputField name="ListPrice" id="13">
+			<DataPath>Object.ListPrice</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ListPriceContextMenu" id="14"/>
+			<ExtendedTooltip name="ListPriceExtendedTooltip" id="15"/>
+		</InputField>
+		<CheckBoxField name="PapersConfirmed" id="16">
+			<DataPath>Object.PapersConfirmed</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="PapersConfirmedContextMenu" id="17"/>
+			<ExtendedTooltip name="PapersConfirmedExtendedTooltip" id="18"/>
+		</CheckBoxField>
+		<InputField name="PerformedBy" id="19">
+			<DataPath>Object.PerformedBy</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="PerformedByContextMenu" id="20"/>
+			<ExtendedTooltip name="PerformedByExtendedTooltip" id="21"/>
+		</InputField>
+		<InputField name="Reason" id="22">
+			<DataPath>Object.Reason</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ReasonContextMenu" id="23"/>
+			<ExtendedTooltip name="ReasonExtendedTooltip" id="24"/>
+		</InputField>
+		<InputField name="InfoCurrentPrice" id="25">
+			<DataPath>InfoCurrentPrice</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="InfoCurrentPriceContextMenu" id="26"/>
+			<ExtendedTooltip name="InfoCurrentPriceExtendedTooltip" id="27"/>
+		</InputField>
+		<CheckBoxField name="InfoPapersCleared" id="28">
+			<DataPath>InfoPapersCleared</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="InfoPapersClearedContextMenu" id="29"/>
+			<ExtendedTooltip name="InfoPapersClearedExtendedTooltip" id="30"/>
+		</CheckBoxField>
+		<InputField name="InfoStatus" id="31">
+			<DataPath>InfoStatus</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="InfoStatusContextMenu" id="32"/>
+			<ExtendedTooltip name="InfoStatusExtendedTooltip" id="33"/>
+		</InputField>
+		<CheckBoxField name="InfoTechnicalCleared" id="34">
+			<DataPath>InfoTechnicalCleared</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="InfoTechnicalClearedContextMenu" id="35"/>
+			<ExtendedTooltip name="InfoTechnicalClearedExtendedTooltip" id="36"/>
+		</CheckBoxField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.VehicleRelease</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Object.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+		<Attribute name="InfoStatus" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Info status</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:EnumRef.VehicleStatus</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="InfoCurrentPrice" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Info current price</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>15</v8:Digits>
+					<v8:FractionDigits>2</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="InfoTechnicalCleared" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Info technical cleared</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="InfoPapersCleared" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Info papers cleared</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+</Form>

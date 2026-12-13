@@ -9,4 +9,7 @@
 {4,"_$Session$_.Start",2},
 {4,"_$InfoBase$_.RestoreStart",3},
 {4,"_$Session$_.Finish",4},
-{4,"_$InfoBase$_.RestoreFinish",5}
+{4,"_$InfoBase$_.RestoreFinish",5},
+{4,"_$Session$_.AuthenticationError",6},
+{1,c0282ca2-1a4f-45cd-925f-b730a5d19533,"admin_test",2},
+{13,1,2}

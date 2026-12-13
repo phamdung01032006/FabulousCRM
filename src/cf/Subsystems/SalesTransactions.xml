@@ -14,7 +14,10 @@
 			<IncludeInCommandInterface>true</IncludeInCommandInterface>
 			<UseOneCommand>false</UseOneCommand>
 			<Explanation/>
-			<Picture/>
+			<Picture>
+				<xr:Ref>CommonPicture.Transactions</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
 			<Content>
 				<xr:Item xsi:type="xr:MDObjectRef">Constant.MinimumDepositAmount</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Constant.DefaultDepositDays</xr:Item>
@@ -24,6 +27,8 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Document.SalesCompletion</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.ActiveReservations</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.BusinessPolicyForm</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.Transactions</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.CompletedSales</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

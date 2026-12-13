@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<WindowOpeningMode>LockOwnerWindow</WindowOpeningMode>
+	<UseForFoldersAndItems>Items</UseForFoldersAndItems>
+	<AutoCommandBar name="FormCommandBar" id="-1">
+		<ChildItems>
+			<Button name="CompleteTask" id="43">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.CompleteTask</CommandName>
+				<ExtendedTooltip name="CompleteTaskExtendedTooltip" id="44"/>
+			</Button>
+			<Button name="StartTask" id="45">
+				<Type>CommandBarButton</Type>
+				<CommandName>Form.Command.StartTask</CommandName>
+				<ExtendedTooltip name="StartTaskExtendedTooltip" id="46"/>
+			</Button>
+		</ChildItems>
+	</AutoCommandBar>
+	<ChildItems>
+		<InputField name="Code" id="1">
+			<DataPath>Object.Code</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="CodeContextMenu" id="2"/>
+			<ExtendedTooltip name="CodeExtendedTooltip" id="3"/>
+		</InputField>
+		<InputField name="Description" id="4">
+			<DataPath>Object.Description</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DescriptionContextMenu" id="5"/>
+			<ExtendedTooltip name="DescriptionExtendedTooltip" id="6"/>
+		</InputField>
+		<InputField name="Demand" id="7">
+			<DataPath>Object.Demand</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DemandContextMenu" id="8"/>
+			<ExtendedTooltip name="DemandExtendedTooltip" id="9"/>
+		</InputField>
+		<InputField name="AssignedEmployee" id="10">
+			<DataPath>Object.AssignedEmployee</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="AssignedEmployeeContextMenu" id="11"/>
+			<ExtendedTooltip name="AssignedEmployeeExtendedTooltip" id="12"/>
+		</InputField>
+		<InputField name="RelatedVehicle" id="13">
+			<DataPath>Object.RelatedVehicle</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="RelatedVehicleContextMenu" id="14"/>
+			<ExtendedTooltip name="RelatedVehicleExtendedTooltip" id="15"/>
+		</InputField>
+		<InputField name="Reason" id="16">
+			<DataPath>Object.Reason</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ReasonContextMenu" id="17"/>
+			<ExtendedTooltip name="ReasonExtendedTooltip" id="18"/>
+		</InputField>
+		<InputField name="Score" id="19">
+			<DataPath>Object.Score</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ScoreContextMenu" id="20"/>
+			<ExtendedTooltip name="ScoreExtendedTooltip" id="21"/>
+		</InputField>
+		<InputField name="CreatedAt" id="22">
+			<DataPath>Object.CreatedAt</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="CreatedAtContextMenu" id="23"/>
+			<ExtendedTooltip name="CreatedAtExtendedTooltip" id="24"/>
+		</InputField>
+		<InputField name="DueAt" id="25">
+			<DataPath>Object.DueAt</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DueAtContextMenu" id="26"/>
+			<ExtendedTooltip name="DueAtExtendedTooltip" id="27"/>
+		</InputField>
+		<InputField name="Status" id="28">
+			<DataPath>Object.Status</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="StatusContextMenu" id="29"/>
+			<ExtendedTooltip name="StatusExtendedTooltip" id="30"/>
+		</InputField>
+		<InputField name="CompletedAt" id="31">
+			<DataPath>Object.CompletedAt</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="CompletedAtContextMenu" id="32"/>
+			<ExtendedTooltip name="CompletedAtExtendedTooltip" id="33"/>
+		</InputField>
+		<InputField name="Result" id="34">
+			<DataPath>Object.Result</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ResultContextMenu" id="35"/>
+			<ExtendedTooltip name="ResultExtendedTooltip" id="36"/>
+		</InputField>
+		<InputField name="DemandRevision" id="37">
+			<DataPath>Object.DemandRevision</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DemandRevisionContextMenu" id="38"/>
+			<ExtendedTooltip name="DemandRevisionExtendedTooltip" id="39"/>
+		</InputField>
+		<InputField name="OriginKey" id="40">
+			<DataPath>Object.OriginKey</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="OriginKeyContextMenu" id="41"/>
+			<ExtendedTooltip name="OriginKeyExtendedTooltip" id="42"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:CatalogObject.Caretasks</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="StartTask" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Bắt đầu nhiệm vụ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Start task</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>StartTask</Action>
+		</Command>
+		<Command name="CompleteTask" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Hoàn thành nhiệm vụ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Complete task</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>CompleteTask</Action>
+		</Command>
+	</Commands>
+</Form>

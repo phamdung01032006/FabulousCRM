@@ -14,10 +14,20 @@
 			<IncludeInCommandInterface>true</IncludeInCommandInterface>
 			<UseOneCommand>false</UseOneCommand>
 			<Explanation/>
-			<Picture/>
+			<Picture>
+				<xr:Ref>CommonPicture.Customer</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
 			<Content>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.OpportunityStageHistory</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.ConsultantDashboard</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Customers</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.LeadSources</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.PurchaseDemands</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.Customer</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.WaitingDemands</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.CareWorkload</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.ConversionFunnel</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

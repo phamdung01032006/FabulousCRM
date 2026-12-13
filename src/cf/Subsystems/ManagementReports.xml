@@ -14,7 +14,10 @@
 			<IncludeInCommandInterface>true</IncludeInCommandInterface>
 			<UseOneCommand>false</UseOneCommand>
 			<Explanation/>
-			<Picture/>
+			<Picture>
+				<xr:Ref>CommonPicture.Reports</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
 			<Content>
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.SalesResults</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.BusinessAudit</xr:Item>
@@ -30,6 +33,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Report.DepositControl</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.BusinessAuditReview</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.BusinessPolicyForm</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.Reports</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.ManagerDashboard</xr:Item>
 			</Content>
 		</Properties>

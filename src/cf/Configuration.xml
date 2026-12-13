@@ -232,7 +232,7 @@
 			<AllowedIncomingShareRequestTypes/>
 			<MainClientApplicationWindowMode>Normal</MainClientApplicationWindowMode>
 			<DefaultInterface/>
-			<DefaultStyle/>
+			<DefaultStyle>Style.FabulousCRM</DefaultStyle>
 			<DefaultLanguage>Language.English</DefaultLanguage>
 			<BriefInformation/>
 			<DetailedInformation/>
@@ -256,10 +256,17 @@
 			<Subsystem>CustomerCare</Subsystem>
 			<Subsystem>SalesTransactions</Subsystem>
 			<Subsystem>ManagementReports</Subsystem>
-			<Subsystem>Temp</Subsystem>
+			<Style>FabulousCRM</Style>
+			<CommonPicture>Customer</CommonPicture>
+			<CommonPicture>Vehicles</CommonPicture>
+			<CommonPicture>Match</CommonPicture>
+			<CommonPicture>CSKH</CommonPicture>
+			<CommonPicture>Transactions</CommonPicture>
+			<CommonPicture>Reports</CommonPicture>
 			<Role>SalesConsultant</Role>
 			<Role>VehicleManager</Role>
 			<Role>SalesManager</Role>
+			<Role>SystemAdministrator</Role>
 			<CommonModule>AccessControlService</CommonModule>
 			<CommonModule>MatchingService</CommonModule>
 			<CommonModule>CustomerCareService</CommonModule>

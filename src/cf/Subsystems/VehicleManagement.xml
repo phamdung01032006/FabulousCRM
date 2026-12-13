@@ -14,10 +14,19 @@
 			<IncludeInCommandInterface>true</IncludeInCommandInterface>
 			<UseOneCommand>false</UseOneCommand>
 			<Explanation/>
-			<Picture/>
+			<Picture>
+				<xr:Ref>CommonPicture.Vehicles</xr:Ref>
+				<xr:LoadTransparent>true</xr:LoadTransparent>
+			</Picture>
 			<Content>
 				<xr:Item xsi:type="xr:MDObjectRef">Document.VehicleRelease</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">InformationRegister.VehicleAvailability</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.Vehicles</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.VehicleModels</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.VehicleVariants</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Catalog.VehicleColors</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.Vehicles</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.AvailableVehicles</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

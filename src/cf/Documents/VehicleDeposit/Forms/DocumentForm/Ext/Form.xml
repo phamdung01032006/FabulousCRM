@@ -1,0 +1,139 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.18">
+	<AutoTime>CurrentOrLast</AutoTime>
+	<UsePostingMode>Auto</UsePostingMode>
+	<RepostOnWrite>true</RepostOnWrite>
+	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<ChildItems>
+		<InputField name="Number" id="1">
+			<DataPath>Object.Number</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="NumberContextMenu" id="2"/>
+			<ExtendedTooltip name="NumberExtendedTooltip" id="3"/>
+		</InputField>
+		<InputField name="Date" id="4">
+			<DataPath>Object.Date</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DateContextMenu" id="5"/>
+			<ExtendedTooltip name="DateExtendedTooltip" id="6"/>
+		</InputField>
+		<InputField name="Demand" id="7">
+			<DataPath>Object.Demand</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DemandContextMenu" id="8"/>
+			<ExtendedTooltip name="DemandExtendedTooltip" id="9"/>
+			<Events>
+				<Event name="OnChange">DemandOnChange</Event>
+			</Events>
+		</InputField>
+		<InputField name="Customer" id="10">
+			<DataPath>Object.Customer</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="CustomerContextMenu" id="11"/>
+			<ExtendedTooltip name="CustomerExtendedTooltip" id="12"/>
+		</InputField>
+		<InputField name="Vehicle" id="13">
+			<DataPath>Object.Vehicle</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="VehicleContextMenu" id="14"/>
+			<ExtendedTooltip name="VehicleExtendedTooltip" id="15"/>
+			<Events>
+				<Event name="OnChange">VehicleOnChange</Event>
+			</Events>
+		</InputField>
+		<InputField name="Consultant" id="16">
+			<DataPath>Object.Consultant</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ConsultantContextMenu" id="17"/>
+			<ExtendedTooltip name="ConsultantExtendedTooltip" id="18"/>
+		</InputField>
+		<InputField name="AgreedPrice" id="19">
+			<DataPath>Object.AgreedPrice</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="AgreedPriceContextMenu" id="20"/>
+			<ExtendedTooltip name="AgreedPriceExtendedTooltip" id="21"/>
+		</InputField>
+		<InputField name="DepositAmount" id="22">
+			<DataPath>Object.DepositAmount</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DepositAmountContextMenu" id="23"/>
+			<ExtendedTooltip name="DepositAmountExtendedTooltip" id="24"/>
+		</InputField>
+		<InputField name="MinDepositApplied" id="25">
+			<DataPath>Object.MinDepositApplied</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="MinDepositAppliedContextMenu" id="26"/>
+			<ExtendedTooltip name="MinDepositAppliedExtendedTooltip" id="27"/>
+		</InputField>
+		<InputField name="ExpiresOn" id="28">
+			<DataPath>Object.ExpiresOn</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ExpiresOnContextMenu" id="29"/>
+			<ExtendedTooltip name="ExpiresOnExtendedTooltip" id="30"/>
+		</InputField>
+		<InputField name="PaymentEvidence" id="31">
+			<DataPath>Object.PaymentEvidence</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="PaymentEvidenceContextMenu" id="32"/>
+			<ExtendedTooltip name="PaymentEvidenceExtendedTooltip" id="33"/>
+		</InputField>
+		<CheckBoxField name="MoneyConfirmed" id="34">
+			<DataPath>Object.MoneyConfirmed</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<CheckBoxType>Auto</CheckBoxType>
+			<ContextMenu name="MoneyConfirmedContextMenu" id="35"/>
+			<ExtendedTooltip name="MoneyConfirmedExtendedTooltip" id="36"/>
+		</CheckBoxField>
+		<InputField name="CreatedBy" id="37">
+			<DataPath>Object.CreatedBy</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="CreatedByContextMenu" id="38"/>
+			<ExtendedTooltip name="CreatedByExtendedTooltip" id="39"/>
+		</InputField>
+		<InputField name="ConfirmedBy" id="40">
+			<DataPath>Object.ConfirmedBy</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ConfirmedByContextMenu" id="41"/>
+			<ExtendedTooltip name="ConfirmedByExtendedTooltip" id="42"/>
+		</InputField>
+		<InputField name="ConfirmedAt" id="43">
+			<DataPath>Object.ConfirmedAt</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="ConfirmedAtContextMenu" id="44"/>
+			<ExtendedTooltip name="ConfirmedAtExtendedTooltip" id="45"/>
+		</InputField>
+		<InputField name="Note" id="46">
+			<DataPath>Object.Note</DataPath>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="NoteContextMenu" id="47"/>
+			<ExtendedTooltip name="NoteExtendedTooltip" id="48"/>
+		</InputField>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Object" id="1">
+			<Type>
+				<v8:Type>cfg:DocumentObject.VehicleDeposit</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+			<SavedData>true</SavedData>
+			<UseAlways>
+				<Field>Object.RegisterRecords</Field>
+			</UseAlways>
+		</Attribute>
+	</Attributes>
+</Form>

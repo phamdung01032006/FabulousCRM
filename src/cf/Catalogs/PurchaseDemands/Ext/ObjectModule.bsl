@@ -1,4 +1,4 @@
-#If Server Or ThickClientOrdinaryApplication Or ExternalConnection Then
+﻿#If Server Or ThickClientOrdinaryApplication Or ExternalConnection Then
 
 #Region EventHandlers
 
@@ -59,10 +59,6 @@ Procedure BeforeWrite(Cancel)
 		ShowFieldError("Customer", "Vui lòng chọn Khách hàng.");
 		Cancel = True;
 		Return;
-	EndIf;
-
-	If Not ValueIsFilled(TrimAll(Description)) Then
-		Description = Left(StrTemplate("NC - %1", String(Customer)), 25);
 	EndIf;
 
 	If Not ValueIsFilled(Stage) Then

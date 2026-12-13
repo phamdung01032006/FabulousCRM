@@ -1,4 +1,4 @@
-#If Server Or ThickClientOrdinaryApplication Or ExternalConnection Then
+﻿#If Server Or ThickClientOrdinaryApplication Or ExternalConnection Then
 
 #Region EventHandlers
 
