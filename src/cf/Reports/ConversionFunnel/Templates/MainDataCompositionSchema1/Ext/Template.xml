@@ -12,7 +12,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Total demands</v8:content>
+					<v8:content>Tổng nhu cầu</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -39,7 +39,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Stage name</v8:content>
+					<v8:content>Giai đoạn</v8:content>
 				</v8:item>
 			</title>
 		</field>

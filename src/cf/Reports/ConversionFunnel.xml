@@ -34,7 +34,6 @@
 			<Explanation/>
 		</Properties>
 		<ChildObjects>
-			<Template>MainDataCompositionSchema</Template>
 			<Template>MainDataCompositionSchema1</Template>
 		</ChildObjects>
 	</Report>

@@ -28,7 +28,7 @@
 				<xr:Item xsi:type="xr:MDObjectRef">AccumulationRegister.ActiveReservations</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonForm.BusinessPolicyForm</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.Transactions</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">Report.CompletedSales</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Report.DepositControl</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

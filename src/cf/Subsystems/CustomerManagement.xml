@@ -26,8 +26,6 @@
 				<xr:Item xsi:type="xr:MDObjectRef">Catalog.PurchaseDemands</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonPicture.Customer</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">Report.WaitingDemands</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">Report.CareWorkload</xr:Item>
-				<xr:Item xsi:type="xr:MDObjectRef">Report.ConversionFunnel</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>
