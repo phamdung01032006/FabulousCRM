@@ -59,6 +59,17 @@
 					<ContextMenu name="KPIOpenDemandsContextMenu" id="55"/>
 					<ExtendedTooltip name="KPIOpenDemandsExtendedTooltip" id="56"/>
 				</InputField>
+				<ChartField name="DemandStageChart" id="88">
+					<DataPath>DemandStageChart</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Phân bổ nhu cầu đang mở theo giai đoạn</v8:content>
+						</v8:item>
+					</Title>
+					<ContextMenu name="DemandStageChartContextMenu" id="89"/>
+					<ExtendedTooltip name="DemandStageChartExtendedTooltip" id="90"/>
+				</ChartField>
 			</ChildItems>
 		</UsualGroup>
 		<Table name="TaskList" id="57">
@@ -286,6 +297,17 @@
 					<v8:FractionDigits>0</v8:FractionDigits>
 					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
 				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="DemandStageChart" id="1">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Biểu đồ trạng thái nhu cầu</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.2/data/chart">d5p1:Chart</v8:Type>
 			</Type>
 		</Attribute>
 	</Attributes>

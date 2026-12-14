@@ -50,7 +50,27 @@ Procedure RefreshDashboardAtServer()
 	|		ON Res.BaseDeposit = Dep.Ref
 	|WHERE
 	|	Res.ReservedQuantityBalance > 0
-	|	AND Dep.ExpiresOn <= &Today";
+	|	AND Dep.ExpiresOn <= &Today
+	|;
+	|SELECT
+	|	Sales.Model AS Model,
+	|	SUM(Sales.SalesAmountTurnover) AS SalesAmount
+	|FROM
+	|	AccumulationRegister.SalesResults.Turnovers(, , ) AS Sales
+	|GROUP BY
+	|	Sales.Model
+	|ORDER BY
+	|	SalesAmount DESC
+	|;
+	|SELECT
+	|	Sales.Consultant AS Consultant,
+	|	SUM(Sales.SalesAmountTurnover) AS SalesAmount
+	|FROM
+	|	AccumulationRegister.SalesResults.Turnovers(, , ) AS Sales
+	|GROUP BY
+	|	Sales.Consultant
+	|ORDER BY
+	|	SalesAmount DESC";
 	Query.SetParameter("Now", Now);
 	Query.SetParameter("Today", Today);
 
@@ -66,4 +86,25 @@ Procedure RefreshDashboardAtServer()
 	KPIOverdueTasks = ?(S3.Next() And ValueIsFilled(S3.OverdueTasks), S3.OverdueTasks, 0);
 
 	ExpiringDeposits.Load(Results[3].Unload());
+
+
+	SalesByModelChart.Clear();
+	SalesByModelChart.ChartType = ChartType.Column;
+	SalesByModelChart.ShowLegend = False;
+	SerModel = SalesByModelChart.Series.Add("Doanh số (VNĐ)");
+	SelModel = Results[4].Select();
+	While SelModel.Next() Do
+		Pt = SalesByModelChart.Points.Add(String(SelModel.Model));
+		SalesByModelChart.SetValue(Pt, SerModel, SelModel.SalesAmount);
+	EndDo;
+
+	SalesByConsultantChart.Clear();
+	SalesByConsultantChart.ChartType = ChartType.Bar;
+	SalesByConsultantChart.ShowLegend = False;
+	SerCons = SalesByConsultantChart.Series.Add("Doanh số (VNĐ)");
+	SelCons = Results[5].Select();
+	While SelCons.Next() Do
+		Pt = SalesByConsultantChart.Points.Add(String(SelCons.Consultant));
+		SalesByConsultantChart.SetValue(Pt, SerCons, SelCons.SalesAmount);
+	EndDo;
 EndProcedure

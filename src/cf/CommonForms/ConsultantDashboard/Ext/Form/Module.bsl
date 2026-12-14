@@ -42,7 +42,20 @@ Procedure RefreshDashboardAtServer()
 	|	AND Tasks.Status IN (VALUE(Enum.TaskStatus.Pending), VALUE(Enum.TaskStatus.InProgress))
 	|	AND (&IsMgr = TRUE OR Tasks.AssignedEmployee = &Emp)
 	|ORDER BY
-	|	Tasks.DueAt ASC";
+	|	Tasks.DueAt ASC
+	|;
+	|SELECT
+	|	Demands.Stage AS Stage,
+	|	COUNT(Demands.Ref) AS Qty
+	|FROM
+	|	Catalog.PurchaseDemands AS Demands
+	|WHERE
+	|	NOT Demands.DeletionMark
+	|	AND Demands.Stage <> VALUE(Enum.DemandStatus.Won)
+	|	AND Demands.Stage <> VALUE(Enum.DemandStatus.Lost)
+	|	AND (&IsMgr = TRUE OR Demands.AssignedEmployee = &Emp)
+	|GROUP BY
+	|	Demands.Stage";
 	Query.SetParameter("Emp", Emp);
 	Query.SetParameter("IsMgr", IsMgr);
 
@@ -73,4 +86,17 @@ Procedure RefreshDashboardAtServer()
 	EndDo;
 	KPITodayTasks = TodayCount;
 	KPIOverdueTasks = OverdueCount;
+	
+	
+	DemandStageChart.Clear();
+	DemandStageChart.ChartType = ChartType.Pie;
+	DemandStageChart.ShowLegend = True;
+	DemandStageChart.LabelType = ChartLabelType.Value;
+	Pt = DemandStageChart.Points.Add("Số nhu cầu");
+	StageSel = Results[2].Select();
+	While StageSel.Next() Do
+		NhanSeries = String(StageSel.Stage) + " (" + StageSel.Qty + ")";
+		Ser = DemandStageChart.Series.Add(NhanSeries);
+		DemandStageChart.SetValue(Pt, Ser, StageSel.Qty);
+	EndDo;
 EndProcedure

@@ -232,7 +232,11 @@ FROM
 				<dcsset:outputParameters>
 					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
 						<dcscor:parameter>ChartType</dcscor:parameter>
-						<dcscor:value xsi:type="v8ui:ChartType">Funnel</dcscor:value>
+						<dcscor:value xsi:type="v8ui:ChartType">NormalizedFunnel</dcscor:value>
+						<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+							<dcscor:parameter>ChartType.LabelType</dcscor:parameter>
+							<dcscor:value xsi:type="v8ui:ChartLabelType">SeriesValue</dcscor:value>
+						</dcscor:item>
 					</dcscor:item>
 				</dcsset:outputParameters>
 			</dcsset:item>
