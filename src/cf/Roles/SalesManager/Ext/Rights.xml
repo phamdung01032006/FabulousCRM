@@ -210,6 +210,13 @@
 		</right>
 	</object>
 	<object>
+		<name>CommonForm.ManagerDashboard</name>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
 		<name>Report.CompletedSales</name>
 		<right>
 			<name>Use</name>
@@ -306,6 +313,13 @@
 		<right>
 			<name>Edit</name>
 			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.OpportunityStageHistory.Resource.ToStage</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
 		</right>
 	</object>
 	<object>
@@ -436,6 +450,13 @@
 		</right>
 	</object>
 	<object>
+		<name>InformationRegister.OpportunityStageHistory.Dimension.ChangeNo</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
 		<name>Report.CareWorkload</name>
 		<right>
 			<name>Use</name>
@@ -447,6 +468,49 @@
 		</right>
 	</object>
 	<object>
+		<name>InformationRegister.OpportunityStageHistory</name>
+		<right>
+			<name>Read</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>Update</name>
+			<value>true</value>
+		</right>
+		<right>
+			<name>View</name>
+			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.OpportunityStageHistory.StandardAttribute.Active</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.OpportunityStageHistory.StandardAttribute.LineNumber</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.OpportunityStageHistory.StandardAttribute.Recorder</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.OpportunityStageHistory.StandardAttribute.Period</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
 		<name>Report.ConsultantPerformance</name>
 		<right>
 			<name>Use</name>
@@ -455,6 +519,20 @@
 		<right>
 			<name>View</name>
 			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.OpportunityStageHistory.Resource.FromStage</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.OpportunityStageHistory.Dimension.Demand</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
 		</right>
 	</object>
 	<object>
@@ -620,6 +698,13 @@
 		</right>
 	</object>
 	<object>
+		<name>InformationRegister.OpportunityStageHistory.Attribute.TriggerRef</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
 		<name>Report.AgedVehicles</name>
 		<right>
 			<name>Use</name>
@@ -712,6 +797,13 @@
 		</right>
 	</object>
 	<object>
+		<name>InformationRegister.OpportunityStageHistory.Resource.ChangedBy</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
+		</right>
+	</object>
+	<object>
 		<name>Report.LeadSourceEffectiveness</name>
 		<right>
 			<name>Use</name>
@@ -720,6 +812,13 @@
 		<right>
 			<name>View</name>
 			<value>true</value>
+		</right>
+	</object>
+	<object>
+		<name>InformationRegister.OpportunityStageHistory.Resource.Reason</name>
+		<right>
+			<name>Edit</name>
+			<value>false</value>
 		</right>
 	</object>
 	<object>
