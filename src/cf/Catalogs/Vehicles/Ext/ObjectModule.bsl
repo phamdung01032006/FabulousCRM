@@ -13,8 +13,40 @@ Procedure Filling(FillingData, FillingText, StandardProcessing)
 	If Not ValueIsFilled(Transmission) Then
 		Transmission = Enums.TransmissionType.Automatic;
 	EndIf;
+	
+		// Tự động sinh Description chuẩn nếu người dùng bỏ trống
+	If Not ValueIsFilled(Description) Then
+		DescriptionParts = New Array;
+		ModelText = TrimAll(String(Model));
+		VariantText = TrimAll(String(Variant));
+
+		If ValueIsFilled(Variant) And ValueIsFilled(Model)
+			And StrStartsWith(Upper(VariantText), Upper(ModelText)) Then
+			// Tránh lặp tên Model nếu Variant đã chứa tên Model
+			DescriptionParts.Add(VariantText);
+		Else
+			If ValueIsFilled(Model) Then
+				DescriptionParts.Add(ModelText);
+			EndIf;
+			If ValueIsFilled(Variant) Then
+				DescriptionParts.Add(VariantText);
+			EndIf;
+		EndIf;
+
+		If ProductionYear > 0 Then
+			// NG=0 để năm 2022 không bị định dạng thành 2,022
+			DescriptionParts.Add(Format(ProductionYear, "NG=0"));
+		EndIf;
+
+		If ValueIsFilled(Color) Then
+			DescriptionParts.Add(TrimAll(String(Color)));
+		EndIf;
+
+		Description = Left(StrConcat(DescriptionParts, " - "), Metadata().DescriptionLength);
+	EndIf;
 
 EndProcedure
+
 
 // Kiểm tra VIN, thông số xe (V02) và kiểm soát sửa hồ sơ theo trạng thái kinh doanh (V03).
 //
@@ -32,7 +64,7 @@ Procedure BeforeWrite(Cancel)
 	// V02: Chuẩn hóa và kiểm tra định dạng VIN
 	NormalizedVIN = Upper(StrReplace(TrimAll(String(VIN)), " ", ""));
 	If Not IsValidVIN(NormalizedVIN) Then
-		ShowFieldError("VIN", "Số VIN phải gồm đúng 17 ký tự chữ in hoa (A-Z) và chữ số (0-9).");
+		ShowFieldError("VIN", "Số VIN phải gồm đúng 17 ký tự chữ in hoa (A-Z, không gồm I, O, Q) và chữ số (0-9).");
 		Cancel = True;
 		Return;
 	EndIf;
@@ -128,6 +160,8 @@ Function IsValidVIN(NormalizedVIN)
 			Return False;
 		EndIf;
 	EndDo;
+	
+	AllowedChars = "0123456789ABCDEFGHJKLMNPRSTUVWXYZ"; // Bỏ I, O, Q theo ISO 3779
 
 	Return True;
 

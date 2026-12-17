@@ -42,6 +42,25 @@ Procedure BeforeWrite(Cancel)
 			Cancel = True;
 			Return;
 		EndIf;
+		If Not IsNew() And (Not Active Or Not CanOwnDemand) Then
+    Query = New Query;
+    Query.Text =
+        "SELECT TOP 1
+        |    Demands.Ref AS Ref
+        |FROM
+        |    Catalog.PurchaseDemands AS Demands
+        |WHERE
+        |    Demands.AssignedEmployee = &Emp
+        |    AND NOT Demands.DeletionMark
+        |    AND Demands.Stage NOT IN (VALUE(Enum.DemandStatus.Won), VALUE(Enum.DemandStatus.Lost))";
+    Query.SetParameter("Emp", Ref);
+    Selection = Query.Execute().Select();
+    If Selection.Next() Then
+        ShowFieldError("Active", "Nhân viên vẫn còn nhu cầu đang mở, hãy chuyển giao trước khi ngưng phân công.");
+        Cancel = True;
+        Return;
+    		EndIf;
+				EndIf; 
 	EndIf;
 
 EndProcedure
@@ -63,3 +82,4 @@ EndProcedure
 #EndRegion
 
 #EndIf
+

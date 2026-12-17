@@ -219,17 +219,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Report.MatchResultsReview</name>
-		<right>
-			<name>Use</name>
-			<value>false</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>false</value>
-		</right>
-	</object>
-	<object>
 		<name>Catalog.Employees</name>
 		<right>
 			<name>Insert</name>
@@ -875,17 +864,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Report.DepositControl</name>
-		<right>
-			<name>Use</name>
-			<value>false</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>false</value>
-		</right>
-	</object>
-	<object>
 		<name>Document.VehicleRelease.Attribute.PerformedBy</name>
 		<right>
 			<name>Edit</name>
@@ -1209,17 +1187,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Report.CareWorkload</name>
-		<right>
-			<name>Use</name>
-			<value>false</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>false</value>
-		</right>
-	</object>
-	<object>
 		<name>InformationRegister.OpportunityStageHistory</name>
 		<right>
 			<name>Edit</name>
@@ -1392,17 +1359,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Report.WaitingDemands</name>
-		<right>
-			<name>Use</name>
-			<value>false</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>false</value>
-		</right>
-	</object>
-	<object>
 		<name>Report.ConversionFunnel</name>
 		<right>
 			<name>Use</name>
@@ -1532,17 +1488,6 @@
 		</right>
 		<right>
 			<name>SwitchToDataHistoryVersion</name>
-			<value>false</value>
-		</right>
-	</object>
-	<object>
-		<name>Report.AvailableVehicles</name>
-		<right>
-			<name>Use</name>
-			<value>false</value>
-		</right>
-		<right>
-			<name>View</name>
 			<value>false</value>
 		</right>
 	</object>
@@ -1766,10 +1711,6 @@
 		</right>
 		<right>
 			<name>UpdateDataBaseConfiguration</name>
-			<value>false</value>
-		</right>
-		<right>
-			<name>ExclusiveMode</name>
 			<value>false</value>
 		</right>
 		<right>

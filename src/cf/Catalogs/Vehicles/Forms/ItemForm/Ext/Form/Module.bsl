@@ -6,6 +6,11 @@ Procedure OnCreateAtServer(Cancel, StandardProcessing)
 		CurrentPrice = State.ListPrice;
 		CurrentReleaseDate = State.ReleaseDate;
 	EndIf;
+	
+	If Not AccessControlService.CheckVehicleEditor(False) Then
+    	ReadOnly = True;
+	EndIf;
+
 EndProcedure
 
 &AtClient

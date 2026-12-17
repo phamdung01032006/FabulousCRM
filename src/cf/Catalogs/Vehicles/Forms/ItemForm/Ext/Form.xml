@@ -7,142 +7,199 @@
 		<Event name="OnCreateAtServer">OnCreateAtServer</Event>
 	</Events>
 	<ChildItems>
-		<InputField name="Code" id="1">
-			<DataPath>Object.Code</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="CodeContextMenu" id="2"/>
-			<ExtendedTooltip name="CodeExtendedTooltip" id="3"/>
-		</InputField>
-		<InputField name="Description" id="4">
-			<DataPath>Object.Description</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="DescriptionContextMenu" id="5"/>
-			<ExtendedTooltip name="DescriptionExtendedTooltip" id="6"/>
-		</InputField>
-		<InputField name="VIN" id="7">
-			<DataPath>Object.VIN</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="VINContextMenu" id="8"/>
-			<ExtendedTooltip name="VINExtendedTooltip" id="9"/>
-		</InputField>
-		<InputField name="Model" id="10">
-			<DataPath>Object.Model</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ModelContextMenu" id="11"/>
-			<ExtendedTooltip name="ModelExtendedTooltip" id="12"/>
-			<Events>
-				<Event name="OnChange">ModelOnChange</Event>
-			</Events>
-		</InputField>
-		<InputField name="Variant" id="13">
-			<DataPath>Object.Variant</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="VariantContextMenu" id="14"/>
-			<ExtendedTooltip name="VariantExtendedTooltip" id="15"/>
-		</InputField>
-		<InputField name="ProductionYear" id="16">
-			<DataPath>Object.ProductionYear</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ProductionYearContextMenu" id="17"/>
-			<ExtendedTooltip name="ProductionYearExtendedTooltip" id="18"/>
-		</InputField>
-		<InputField name="Mileage" id="19">
-			<DataPath>Object.Mileage</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="MileageContextMenu" id="20"/>
-			<ExtendedTooltip name="MileageExtendedTooltip" id="21"/>
-		</InputField>
-		<CheckBoxField name="MileageConfirmed" id="22">
-			<DataPath>Object.MileageConfirmed</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<CheckBoxType>Auto</CheckBoxType>
-			<ContextMenu name="MileageConfirmedContextMenu" id="23"/>
-			<ExtendedTooltip name="MileageConfirmedExtendedTooltip" id="24"/>
-		</CheckBoxField>
-		<InputField name="Transmission" id="25">
-			<DataPath>Object.Transmission</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="TransmissionContextMenu" id="26"/>
-			<ExtendedTooltip name="TransmissionExtendedTooltip" id="27"/>
-		</InputField>
-		<InputField name="SeatCount" id="28">
-			<DataPath>Object.SeatCount</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="SeatCountContextMenu" id="29"/>
-			<ExtendedTooltip name="SeatCountExtendedTooltip" id="30"/>
-		</InputField>
-		<InputField name="Color" id="31">
-			<DataPath>Object.Color</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ColorContextMenu" id="32"/>
-			<ExtendedTooltip name="ColorExtendedTooltip" id="33"/>
-		</InputField>
-		<InputField name="IntakeDate" id="34">
-			<DataPath>Object.IntakeDate</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="IntakeDateContextMenu" id="35"/>
-			<ExtendedTooltip name="IntakeDateExtendedTooltip" id="36"/>
-		</InputField>
-		<CheckBoxField name="TechnicalCleared" id="37">
-			<DataPath>Object.TechnicalCleared</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<CheckBoxType>Auto</CheckBoxType>
-			<ContextMenu name="TechnicalClearedContextMenu" id="38"/>
-			<ExtendedTooltip name="TechnicalClearedExtendedTooltip" id="39"/>
-		</CheckBoxField>
-		<CheckBoxField name="PapersCleared" id="40">
-			<DataPath>Object.PapersCleared</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<CheckBoxType>Auto</CheckBoxType>
-			<ContextMenu name="PapersClearedContextMenu" id="41"/>
-			<ExtendedTooltip name="PapersClearedExtendedTooltip" id="42"/>
-		</CheckBoxField>
-		<InputField name="ConditionNote" id="43">
-			<DataPath>Object.ConditionNote</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ConditionNoteContextMenu" id="44"/>
-			<ExtendedTooltip name="ConditionNoteExtendedTooltip" id="45"/>
-		</InputField>
-		<InputField name="ImageURL" id="46">
-			<DataPath>Object.ImageURL</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ImageURLContextMenu" id="47"/>
-			<ExtendedTooltip name="ImageURLExtendedTooltip" id="48"/>
-		</InputField>
-		<InputField name="CurrentStatus" id="49">
-			<DataPath>CurrentStatus</DataPath>
-			<ReadOnly>true</ReadOnly>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="CurrentStatusContextMenu" id="50"/>
-			<ExtendedTooltip name="CurrentStatusExtendedTooltip" id="51"/>
-		</InputField>
-		<InputField name="CurrentReleaseDate" id="52">
-			<DataPath>CurrentReleaseDate</DataPath>
-			<ReadOnly>true</ReadOnly>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="CurrentReleaseDateContextMenu" id="53"/>
-			<ExtendedTooltip name="CurrentReleaseDateExtendedTooltip" id="54"/>
-		</InputField>
-		<InputField name="CurrentPrice" id="55">
-			<DataPath>CurrentPrice</DataPath>
-			<ReadOnly>true</ReadOnly>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="CurrentPriceContextMenu" id="56"/>
-			<ExtendedTooltip name="CurrentPriceExtendedTooltip" id="57"/>
-		</InputField>
+		<UsualGroup name="GroupMain" id="58">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Hồ sơ xe</v8:content>
+				</v8:item>
+			</Title>
+			<TitleTextColor>#0944B7</TitleTextColor>
+			<TitleFont ref="style:NormalTextFont" height="20" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group main</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="GroupMainExtendedTooltip" id="59"/>
+			<ChildItems>
+				<UsualGroup name="GroupLeft" id="60">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Thông số định danh và kỹ thuật</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont ref="style:NormalTextFont" height="14" bold="false" italic="true" underline="true" strikeout="false" kind="StyleItem" scale="100"/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group left</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="GroupLeftExtendedTooltip" id="61"/>
+					<ChildItems>
+						<InputField name="Code" id="1">
+							<DataPath>Object.Code</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="CodeContextMenu" id="2"/>
+							<ExtendedTooltip name="CodeExtendedTooltip" id="3"/>
+						</InputField>
+						<InputField name="Description" id="4">
+							<DataPath>Object.Description</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="DescriptionContextMenu" id="5"/>
+							<ExtendedTooltip name="DescriptionExtendedTooltip" id="6"/>
+						</InputField>
+						<InputField name="VIN" id="7">
+							<DataPath>Object.VIN</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="VINContextMenu" id="8"/>
+							<ExtendedTooltip name="VINExtendedTooltip" id="9"/>
+						</InputField>
+						<InputField name="Model" id="10">
+							<DataPath>Object.Model</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ModelContextMenu" id="11"/>
+							<ExtendedTooltip name="ModelExtendedTooltip" id="12"/>
+							<Events>
+								<Event name="OnChange">ModelOnChange</Event>
+							</Events>
+						</InputField>
+						<InputField name="Variant" id="13">
+							<DataPath>Object.Variant</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="VariantContextMenu" id="14"/>
+							<ExtendedTooltip name="VariantExtendedTooltip" id="15"/>
+						</InputField>
+						<InputField name="ProductionYear" id="16">
+							<DataPath>Object.ProductionYear</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ProductionYearContextMenu" id="17"/>
+							<ExtendedTooltip name="ProductionYearExtendedTooltip" id="18"/>
+						</InputField>
+						<InputField name="Color" id="31">
+							<DataPath>Object.Color</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ColorContextMenu" id="32"/>
+							<ExtendedTooltip name="ColorExtendedTooltip" id="33"/>
+						</InputField>
+						<InputField name="Transmission" id="25">
+							<DataPath>Object.Transmission</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="TransmissionContextMenu" id="26"/>
+							<ExtendedTooltip name="TransmissionExtendedTooltip" id="27"/>
+						</InputField>
+						<InputField name="SeatCount" id="28">
+							<DataPath>Object.SeatCount</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="SeatCountContextMenu" id="29"/>
+							<ExtendedTooltip name="SeatCountExtendedTooltip" id="30"/>
+						</InputField>
+						<InputField name="Mileage" id="19">
+							<DataPath>Object.Mileage</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="MileageContextMenu" id="20"/>
+							<ExtendedTooltip name="MileageExtendedTooltip" id="21"/>
+						</InputField>
+						<CheckBoxField name="MileageConfirmed" id="22">
+							<DataPath>Object.MileageConfirmed</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="MileageConfirmedContextMenu" id="23"/>
+							<ExtendedTooltip name="MileageConfirmedExtendedTooltip" id="24"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="GroupRight" id="62">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Kiểm định và trạng thái hiện hành</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont ref="style:NormalTextFont" height="14" bold="false" italic="true" underline="true" strikeout="false" kind="StyleItem" scale="100"/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group right</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="GroupRightExtendedTooltip" id="63"/>
+					<ChildItems>
+						<InputField name="IntakeDate" id="34">
+							<DataPath>Object.IntakeDate</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="IntakeDateContextMenu" id="35"/>
+							<ExtendedTooltip name="IntakeDateExtendedTooltip" id="36"/>
+						</InputField>
+						<CheckBoxField name="TechnicalCleared" id="37">
+							<DataPath>Object.TechnicalCleared</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="TechnicalClearedContextMenu" id="38"/>
+							<ExtendedTooltip name="TechnicalClearedExtendedTooltip" id="39"/>
+						</CheckBoxField>
+						<CheckBoxField name="PapersCleared" id="40">
+							<DataPath>Object.PapersCleared</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="PapersClearedContextMenu" id="41"/>
+							<ExtendedTooltip name="PapersClearedExtendedTooltip" id="42"/>
+						</CheckBoxField>
+						<InputField name="ConditionNote" id="43">
+							<DataPath>Object.ConditionNote</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ConditionNoteContextMenu" id="44"/>
+							<ExtendedTooltip name="ConditionNoteExtendedTooltip" id="45"/>
+						</InputField>
+						<InputField name="ImageURL" id="46">
+							<DataPath>Object.ImageURL</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ImageURLContextMenu" id="47"/>
+							<ExtendedTooltip name="ImageURLExtendedTooltip" id="48"/>
+						</InputField>
+						<InputField name="CurrentStatus" id="49">
+							<DataPath>CurrentStatus</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="CurrentStatusContextMenu" id="50"/>
+							<ExtendedTooltip name="CurrentStatusExtendedTooltip" id="51"/>
+						</InputField>
+						<InputField name="CurrentReleaseDate" id="52">
+							<DataPath>CurrentReleaseDate</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="CurrentReleaseDateContextMenu" id="53"/>
+							<ExtendedTooltip name="CurrentReleaseDateExtendedTooltip" id="54"/>
+						</InputField>
+						<InputField name="CurrentPrice" id="55">
+							<DataPath>CurrentPrice</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="CurrentPriceContextMenu" id="56"/>
+							<ExtendedTooltip name="CurrentPriceExtendedTooltip" id="57"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Object" id="1">

@@ -101,19 +101,20 @@
 			<ContextMenu name="ResultContextMenu" id="35"/>
 			<ExtendedTooltip name="ResultExtendedTooltip" id="36"/>
 		</InputField>
-		<InputField name="DemandRevision" id="37">
-			<DataPath>Object.DemandRevision</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="DemandRevisionContextMenu" id="38"/>
-			<ExtendedTooltip name="DemandRevisionExtendedTooltip" id="39"/>
-		</InputField>
 		<InputField name="OriginKey" id="40">
 			<DataPath>Object.OriginKey</DataPath>
 			<EditMode>EnterOnInput</EditMode>
 			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 			<ContextMenu name="OriginKeyContextMenu" id="41"/>
 			<ExtendedTooltip name="OriginKeyExtendedTooltip" id="42"/>
+		</InputField>
+		<InputField name="DemandRevision" id="37">
+			<DataPath>Object.DemandRevision</DataPath>
+			<ReadOnly>true</ReadOnly>
+			<EditMode>EnterOnInput</EditMode>
+			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+			<ContextMenu name="DemandRevisionContextMenu" id="38"/>
+			<ExtendedTooltip name="DemandRevisionExtendedTooltip" id="39"/>
 		</InputField>
 	</ChildItems>
 	<Attributes>

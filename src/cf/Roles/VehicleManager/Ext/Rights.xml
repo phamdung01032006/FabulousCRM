@@ -421,6 +421,10 @@
 	<object>
 		<name>Configuration.FabulousCRM</name>
 		<right>
+			<name>ExclusiveMode</name>
+			<value>true</value>
+		</right>
+		<right>
 			<name>ThinClient</name>
 			<value>true</value>
 		</right>
