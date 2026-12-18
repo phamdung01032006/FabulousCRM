@@ -22,7 +22,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Stage order</v8:content>
+					<v8:content>Thứ tự giai đoạn</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -49,7 +49,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Assigned employee</v8:content>
+					<v8:content>Nhân viên tư vấn</v8:content>
 				</v8:item>
 			</title>
 		</field>
@@ -59,7 +59,7 @@
 			<title xsi:type="v8:LocalStringType">
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Created at</v8:content>
+					<v8:content>Ngày tạo</v8:content>
 				</v8:item>
 			</title>
 		</field>

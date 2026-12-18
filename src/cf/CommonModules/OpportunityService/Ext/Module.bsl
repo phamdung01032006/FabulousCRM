@@ -98,6 +98,19 @@ Procedure WriteStageHistory(DemandRef, FromStage, ToStage, Reason = "", TriggerR
 			ErrorProcessing.DetailErrorDescription(ErrorInfo()));
 		Raise;
 	EndTry;
+	
+	SetPrivilegedMode(True);
+	BeginTransaction();
+	Try
+	    // ... Khóa DataLock, truy vấn MAX(ChangeNo) và RecordManager.Write() ...
+	    CommitTransaction();
+	Except
+	    RollbackTransaction();
+	    SetPrivilegedMode(False);
+	    WriteLogEvent("FabulousCRM.WriteStageHistory", EventLogLevel.Error, , , ErrorProcessing.DetailErrorDescription(ErrorInfo()));
+	    Raise;
+	EndTry;
+	SetPrivilegedMode(False);
 
 EndProcedure
 

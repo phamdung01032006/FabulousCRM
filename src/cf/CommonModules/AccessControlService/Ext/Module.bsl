@@ -43,7 +43,6 @@ EndFunction
 Function IsManagerRole() Export
 
 	Return HasRole("SalesManager")
-		Or HasRole("admin_test")
 		Or HasRole("FullAccess")
 		Or HasRole("SystemAdministrator");
 
