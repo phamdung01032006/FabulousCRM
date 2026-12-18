@@ -269,6 +269,7 @@
 			<Role>SystemAdministrator</Role>
 			<Role>FullAccess</Role>
 			<Role>InteractiveOpenExtReportsAndDataProcessors</Role>
+			<Role>Everything</Role>
 			<CommonModule>AccessControlService</CommonModule>
 			<CommonModule>MatchingService</CommonModule>
 			<CommonModule>CustomerCareService</CommonModule>

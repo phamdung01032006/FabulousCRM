@@ -23,9 +23,11 @@
 			<Title>
 				<v8:item>
 					<v8:lang>en</v8:lang>
-					<v8:content>Group KPI</v8:content>
+					<v8:content>KPI</v8:content>
 				</v8:item>
 			</Title>
+			<TitleTextColor>#11145A</TitleTextColor>
+			<TitleFont ref="style:NormalTextFont" height="20" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
 			<ToolTip>
 				<v8:item>
 					<v8:lang>en</v8:lang>
@@ -67,6 +69,8 @@
 							<v8:content>Phân bổ nhu cầu đang mở theo giai đoạn</v8:content>
 						</v8:item>
 					</Title>
+					<TitleTextColor>style:FormTextColor</TitleTextColor>
+					<TitleFont ref="style:NormalTextFont" height="14" bold="false" italic="true" underline="true" strikeout="false" kind="StyleItem" scale="100"/>
 					<ContextMenu name="DemandStageChartContextMenu" id="89"/>
 					<ExtendedTooltip name="DemandStageChartExtendedTooltip" id="90"/>
 				</ChartField>
@@ -74,13 +78,29 @@
 		</UsualGroup>
 		<Table name="TaskList" id="57">
 			<Representation>List</Representation>
+			<ReadOnly>true</ReadOnly>
 			<AutoInsertNewRow>true</AutoInsertNewRow>
 			<EnableStartDrag>true</EnableStartDrag>
 			<EnableDrag>true</EnableDrag>
 			<DataPath>TaskList</DataPath>
 			<RowFilter xsi:nil="true"/>
 			<ContextMenu name="TaskListContextMenu" id="58"/>
-			<AutoCommandBar name="TaskListCommandBar" id="59"/>
+			<AutoCommandBar name="TaskListCommandBar" id="59">
+				<ChildItems>
+					<Button name="OpenTask" id="91">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.OpenTask</CommandName>
+						<TextColor>#FFFFFF</TextColor>
+						<BackColor>#3D5EFF</BackColor>
+						<ExtendedTooltip name="OpenTaskExtendedTooltip" id="92"/>
+					</Button>
+					<Button name="OpenDemand" id="93">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.OpenDemand</CommandName>
+						<ExtendedTooltip name="OpenDemandExtendedTooltip" id="94"/>
+					</Button>
+				</ChildItems>
+			</AutoCommandBar>
 			<ExtendedTooltip name="TaskListExtendedTooltip" id="60"/>
 			<SearchStringAddition name="TaskListSearchString" id="61">
 				<AdditionSource>
@@ -106,9 +126,18 @@
 				<ContextMenu name="TaskListSearchControlContextMenu" id="68"/>
 				<ExtendedTooltip name="TaskListSearchControlExtendedTooltip" id="69"/>
 			</SearchControlAddition>
+			<Events>
+				<Event name="Selection">TaskListSelection</Event>
+			</Events>
 			<ChildItems>
 				<InputField name="TaskListTask" id="70">
 					<DataPath>TaskList.Task</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Nhiệm vụ</v8:content>
+						</v8:item>
+					</Title>
 					<EditMode>EnterOnInput</EditMode>
 					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 					<ContextMenu name="TaskListTaskContextMenu" id="71"/>
@@ -116,6 +145,12 @@
 				</InputField>
 				<InputField name="TaskListDemand" id="73">
 					<DataPath>TaskList.Demand</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Nhu cầu liên quan</v8:content>
+						</v8:item>
+					</Title>
 					<EditMode>EnterOnInput</EditMode>
 					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 					<ContextMenu name="TaskListDemandContextMenu" id="74"/>
@@ -123,6 +158,12 @@
 				</InputField>
 				<InputField name="TaskListReason" id="76">
 					<DataPath>TaskList.Reason</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Lý do</v8:content>
+						</v8:item>
+					</Title>
 					<EditMode>EnterOnInput</EditMode>
 					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 					<ContextMenu name="TaskListReasonContextMenu" id="77"/>
@@ -130,6 +171,12 @@
 				</InputField>
 				<InputField name="TaskListRelatedVehicle" id="79">
 					<DataPath>TaskList.RelatedVehicle</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Xe liên quan</v8:content>
+						</v8:item>
+					</Title>
 					<EditMode>EnterOnInput</EditMode>
 					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 					<ContextMenu name="TaskListRelatedVehicleContextMenu" id="80"/>
@@ -137,6 +184,12 @@
 				</InputField>
 				<InputField name="TaskListDueAt" id="82">
 					<DataPath>TaskList.DueAt</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Hạn vào ngày</v8:content>
+						</v8:item>
+					</Title>
 					<EditMode>EnterOnInput</EditMode>
 					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 					<ContextMenu name="TaskListDueAtContextMenu" id="83"/>
@@ -144,6 +197,12 @@
 				</InputField>
 				<InputField name="TaskListStatus" id="85">
 					<DataPath>TaskList.Status</DataPath>
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Trạng thái</v8:content>
+						</v8:item>
+					</Title>
 					<EditMode>EnterOnInput</EditMode>
 					<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 					<ContextMenu name="TaskListStatusContextMenu" id="86"/>
@@ -233,6 +292,17 @@
 						<v8:Type>cfg:EnumRef.TaskStatus</v8:Type>
 					</Type>
 				</Column>
+				<Column name="IsOverdue" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Is overdue</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
 			</Columns>
 		</Attribute>
 		<Attribute name="KPIOpenDemands" id="6">
@@ -310,6 +380,28 @@
 				<v8:Type xmlns:d5p1="http://v8.1c.ru/8.2/data/chart">d5p1:Chart</v8:Type>
 			</Type>
 		</Attribute>
+		<ConditionalAppearance>
+			<dcsset:item>
+				<dcsset:selection>
+					<dcsset:item>
+						<dcsset:field>TaskList</dcsset:field>
+					</dcsset:item>
+				</dcsset:selection>
+				<dcsset:filter>
+					<dcsset:item xsi:type="dcsset:FilterItemComparison">
+						<dcsset:left xsi:type="dcscor:Field">TaskList.IsOverdue</dcsset:left>
+						<dcsset:comparisonType>Equal</dcsset:comparisonType>
+						<dcsset:right xsi:type="xs:boolean">true</dcsset:right>
+					</dcsset:item>
+				</dcsset:filter>
+				<dcsset:appearance>
+					<dcscor:item xsi:type="dcsset:SettingsParameterValue">
+						<dcscor:parameter>BackColor</dcscor:parameter>
+						<dcscor:value xsi:type="v8ui:Color">#FFBABA</dcscor:value>
+					</dcscor:item>
+				</dcsset:appearance>
+			</dcsset:item>
+		</ConditionalAppearance>
 	</Attributes>
 	<Commands>
 		<Command name="RefreshDashboard" id="1">
@@ -326,6 +418,36 @@
 				</v8:item>
 			</ToolTip>
 			<Action>RefreshDashboard</Action>
+		</Command>
+		<Command name="OpenTask" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Mở nhanh nhiệm vụ</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open task</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>OpenTask</Action>
+		</Command>
+		<Command name="OpenDemand" id="3">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Mở nhanh nhu cầu</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Open demand</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>OpenDemand</Action>
 		</Command>
 	</Commands>
 </Form>

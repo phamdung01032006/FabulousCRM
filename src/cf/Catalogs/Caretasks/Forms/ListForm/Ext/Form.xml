@@ -72,6 +72,11 @@
 					<ContextMenu name="AssignedEmployeeContextMenu" id="23"/>
 					<ExtendedTooltip name="AssignedEmployeeExtendedTooltip" id="24"/>
 				</LabelField>
+				<LabelField name="Demand" id="31">
+					<DataPath>List.Demand</DataPath>
+					<ContextMenu name="DemandContextMenu" id="32"/>
+					<ExtendedTooltip name="DemandExtendedTooltip" id="33"/>
+				</LabelField>
 				<LabelField name="Status" id="28">
 					<DataPath>List.Status</DataPath>
 					<ContextMenu name="StatusContextMenu" id="29"/>

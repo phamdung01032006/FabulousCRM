@@ -34,3 +34,23 @@ Procedure FillDepositDetailsAtServer()
 		InfoDepositAmount = Selection.DepositAmount;
 	EndIf;
 EndProcedure
+
+&AtClient
+Procedure OnOpen(Cancel)
+    UpdateLossReasonVisibility();
+EndProcedure
+
+&AtClient
+Procedure DemandContinuesOnChange(Item)
+    UpdateLossReasonVisibility();
+EndProcedure
+
+&AtClient
+Procedure UpdateLossReasonVisibility()
+    NeedLossReason = Not Object.DemandContinues;
+    Items.LossReason.Visible = NeedLossReason;
+    If Not NeedLossReason Then
+        Object.LossReason = PredefinedValue("Enum.LostReason.EmptyRef");
+    EndIf;
+EndProcedure
+

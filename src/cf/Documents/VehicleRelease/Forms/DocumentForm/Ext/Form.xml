@@ -5,96 +5,157 @@
 	<RepostOnWrite>true</RepostOnWrite>
 	<AutoCommandBar name="FormCommandBar" id="-1"/>
 	<Events>
+		<Event name="OnOpen">OnOpen</Event>
 		<Event name="OnCreateAtServer">OnCreateAtServer</Event>
 	</Events>
 	<ChildItems>
-		<InputField name="Number" id="1">
-			<DataPath>Object.Number</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="NumberContextMenu" id="2"/>
-			<ExtendedTooltip name="NumberExtendedTooltip" id="3"/>
-		</InputField>
-		<InputField name="Date" id="4">
-			<DataPath>Object.Date</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="DateContextMenu" id="5"/>
-			<ExtendedTooltip name="DateExtendedTooltip" id="6"/>
-		</InputField>
-		<InputField name="Vehicle" id="7">
-			<DataPath>Object.Vehicle</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="VehicleContextMenu" id="8"/>
-			<ExtendedTooltip name="VehicleExtendedTooltip" id="9"/>
-			<Events>
-				<Event name="OnChange">VehicleOnChange</Event>
-			</Events>
-		</InputField>
-		<InputField name="Action" id="10">
-			<DataPath>Object.Action</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ActionContextMenu" id="11"/>
-			<ExtendedTooltip name="ActionExtendedTooltip" id="12"/>
-		</InputField>
-		<InputField name="ListPrice" id="13">
-			<DataPath>Object.ListPrice</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ListPriceContextMenu" id="14"/>
-			<ExtendedTooltip name="ListPriceExtendedTooltip" id="15"/>
-		</InputField>
-		<CheckBoxField name="PapersConfirmed" id="16">
-			<DataPath>Object.PapersConfirmed</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<CheckBoxType>Auto</CheckBoxType>
-			<ContextMenu name="PapersConfirmedContextMenu" id="17"/>
-			<ExtendedTooltip name="PapersConfirmedExtendedTooltip" id="18"/>
-		</CheckBoxField>
-		<InputField name="PerformedBy" id="19">
-			<DataPath>Object.PerformedBy</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="PerformedByContextMenu" id="20"/>
-			<ExtendedTooltip name="PerformedByExtendedTooltip" id="21"/>
-		</InputField>
-		<InputField name="Reason" id="22">
-			<DataPath>Object.Reason</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ReasonContextMenu" id="23"/>
-			<ExtendedTooltip name="ReasonExtendedTooltip" id="24"/>
-		</InputField>
-		<InputField name="InfoCurrentPrice" id="25">
-			<DataPath>InfoCurrentPrice</DataPath>
-			<ReadOnly>true</ReadOnly>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="InfoCurrentPriceContextMenu" id="26"/>
-			<ExtendedTooltip name="InfoCurrentPriceExtendedTooltip" id="27"/>
-		</InputField>
-		<CheckBoxField name="InfoPapersCleared" id="28">
-			<DataPath>InfoPapersCleared</DataPath>
-			<ReadOnly>true</ReadOnly>
-			<CheckBoxType>Auto</CheckBoxType>
-			<ContextMenu name="InfoPapersClearedContextMenu" id="29"/>
-			<ExtendedTooltip name="InfoPapersClearedExtendedTooltip" id="30"/>
-		</CheckBoxField>
-		<InputField name="InfoStatus" id="31">
-			<DataPath>InfoStatus</DataPath>
-			<ReadOnly>true</ReadOnly>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="InfoStatusContextMenu" id="32"/>
-			<ExtendedTooltip name="InfoStatusExtendedTooltip" id="33"/>
-		</InputField>
-		<CheckBoxField name="InfoTechnicalCleared" id="34">
-			<DataPath>InfoTechnicalCleared</DataPath>
-			<ReadOnly>true</ReadOnly>
-			<CheckBoxType>Auto</CheckBoxType>
-			<ContextMenu name="InfoTechnicalClearedContextMenu" id="35"/>
-			<ExtendedTooltip name="InfoTechnicalClearedExtendedTooltip" id="36"/>
-		</CheckBoxField>
+		<UsualGroup name="GroupMain" id="37">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Mở bán và cập nhật nguồn xe</v8:content>
+				</v8:item>
+			</Title>
+			<TitleTextColor>#2B3869</TitleTextColor>
+			<TitleFont ref="style:NormalTextFont" height="20" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group main</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="GroupMainExtendedTooltip" id="38"/>
+			<ChildItems>
+				<UsualGroup name="GroupLeft" id="39">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Thông tin mở bán</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont ref="style:NormalTextFont" height="14" bold="false" italic="true" underline="true" strikeout="false" kind="StyleItem" scale="100"/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group left</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="GroupLeftExtendedTooltip" id="40"/>
+					<ChildItems>
+						<InputField name="Date" id="4">
+							<DataPath>Object.Date</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="DateContextMenu" id="5"/>
+							<ExtendedTooltip name="DateExtendedTooltip" id="6"/>
+						</InputField>
+						<InputField name="Number" id="1">
+							<DataPath>Object.Number</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="NumberContextMenu" id="2"/>
+							<ExtendedTooltip name="NumberExtendedTooltip" id="3"/>
+						</InputField>
+						<InputField name="Vehicle" id="7">
+							<DataPath>Object.Vehicle</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="VehicleContextMenu" id="8"/>
+							<ExtendedTooltip name="VehicleExtendedTooltip" id="9"/>
+							<Events>
+								<Event name="OnChange">VehicleOnChange</Event>
+							</Events>
+						</InputField>
+						<InputField name="Action" id="10">
+							<DataPath>Object.Action</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ActionContextMenu" id="11"/>
+							<ExtendedTooltip name="ActionExtendedTooltip" id="12"/>
+							<Events>
+								<Event name="OnChange">ActionOnChange</Event>
+							</Events>
+						</InputField>
+						<InputField name="ListPrice" id="13">
+							<DataPath>Object.ListPrice</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ListPriceContextMenu" id="14"/>
+							<ExtendedTooltip name="ListPriceExtendedTooltip" id="15"/>
+						</InputField>
+						<CheckBoxField name="PapersConfirmed" id="16">
+							<DataPath>Object.PapersConfirmed</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="PapersConfirmedContextMenu" id="17"/>
+							<ExtendedTooltip name="PapersConfirmedExtendedTooltip" id="18"/>
+						</CheckBoxField>
+						<TextDocumentField name="Reason" id="22">
+							<DataPath>Object.Reason</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="ReasonContextMenu" id="23"/>
+							<ExtendedTooltip name="ReasonExtendedTooltip" id="24"/>
+						</TextDocumentField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="GroupRight" id="41">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Hiện trạng xe</v8:content>
+						</v8:item>
+					</Title>
+					<TitleTextColor>#000000</TitleTextColor>
+					<TitleFont ref="style:NormalTextFont" height="14" bold="false" italic="true" underline="true" strikeout="false" kind="StyleItem" scale="100"/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group right</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="GroupRightExtendedTooltip" id="42"/>
+					<ChildItems>
+						<InputField name="PerformedBy" id="19">
+							<DataPath>Object.PerformedBy</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="PerformedByContextMenu" id="20"/>
+							<ExtendedTooltip name="PerformedByExtendedTooltip" id="21"/>
+						</InputField>
+						<InputField name="InfoCurrentPrice" id="25">
+							<DataPath>InfoCurrentPrice</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="InfoCurrentPriceContextMenu" id="26"/>
+							<ExtendedTooltip name="InfoCurrentPriceExtendedTooltip" id="27"/>
+						</InputField>
+						<CheckBoxField name="InfoPapersCleared" id="28">
+							<DataPath>InfoPapersCleared</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="InfoPapersClearedContextMenu" id="29"/>
+							<ExtendedTooltip name="InfoPapersClearedExtendedTooltip" id="30"/>
+						</CheckBoxField>
+						<InputField name="InfoStatus" id="31">
+							<DataPath>InfoStatus</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="InfoStatusContextMenu" id="32"/>
+							<ExtendedTooltip name="InfoStatusExtendedTooltip" id="33"/>
+						</InputField>
+						<CheckBoxField name="InfoTechnicalCleared" id="34">
+							<DataPath>InfoTechnicalCleared</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="InfoTechnicalClearedContextMenu" id="35"/>
+							<ExtendedTooltip name="InfoTechnicalClearedExtendedTooltip" id="36"/>
+						</CheckBoxField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Object" id="1">

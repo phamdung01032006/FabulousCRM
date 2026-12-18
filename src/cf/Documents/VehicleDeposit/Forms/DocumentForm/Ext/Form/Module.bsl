@@ -42,3 +42,15 @@ Procedure FillVehiclePriceAtServer()
 		Object.AgreedPrice = State.ListPrice;
 	EndIf;
 EndProcedure
+
+&AtServer
+Procedure OnCreateAtServer(Cancel, StandardProcessing)
+	If Object.MinDepositApplied <= 0 Then
+	    Object.MinDepositApplied = Constants.MinimumDepositAmount.Get();
+	EndIf;
+
+	If Not AccessControlService.IsManagerRole() Then
+	    Items.MoneyConfirmed.Enabled = False;
+	    Items.MoneyConfirmed.ToolTip = "Chỉ Quản lý kinh doanh được xác nhận đã nhận tiền cọc.";
+	EndIf;
+EndProcedure

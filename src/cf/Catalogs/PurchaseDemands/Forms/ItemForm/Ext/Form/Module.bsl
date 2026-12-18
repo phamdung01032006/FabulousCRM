@@ -16,12 +16,13 @@ EndProcedure
 
 &AtClient
 Procedure FindVehicles(Command)
-	If Modified Or Not ValueIsFilled(Object.Ref) Then
-		ShowMessageBox(Undefined, "Vui lòng bấm Save lưu nhu cầu trước khi tìm xe phù hợp.");
-		Return;
-	EndIf;
-	FindVehiclesAtServer();
-	Items.Group1.CurrentPage = Items.Group3;
+    If Modified Or Not ValueIsFilled(Object.Ref) Then
+        If Not Write() Then
+            Return;
+        EndIf;
+    EndIf;
+    FindVehiclesAtServer();
+    Items.Group1.CurrentPage = Items.Group3;
 EndProcedure
 
 &AtServer
@@ -61,18 +62,53 @@ EndProcedure
 
 &AtClient
 Procedure ChangeStage(Command)
-	If Not ValueIsFilled(Object.Ref) Or Not ValueIsFilled(Object.Stage) Then
-		ShowMessageBox(Undefined, "Vui lòng lưu nhu cầu và chọn giai đoạn mới.");
-		Return;
-	EndIf;
-	ChangeStageAtServer();
+    If Modified Or Not ValueIsFilled(Object.Ref) Then
+        ShowMessageBox(Undefined, "Vui lòng bấm Save lưu nhu cầu trước khi chuyển giai đoạn.");
+        Return;
+    EndIf;
+    StageList = GetAvailableStagesAtServer(Object.Stage);
+    If StageList.Count() = 0 Then
+        ShowMessageBox(Undefined, "Giai đoạn hiện tại không thể chuyển thủ công.");
+        Return;
+    EndIf;
+    Callback = New NotifyDescription("AfterChooseNewStage", ThisObject);
+    StageList.ShowChooseItem(Callback, "Chọn giai đoạn mới");
+EndProcedure
+
+&AtClient
+Procedure AfterChooseNewStage(ChosenItem, AdditionalParameters) Export
+    If ChosenItem = Undefined Then
+        Return;
+    EndIf;
+    If ChosenItem.Value = PredefinedValue("Enum.DemandStatus.Lost") And Not ValueIsFilled(Object.LostReason) Then
+        ShowMessageBox(Undefined, "Vui lòng chọn Lý do thất bại (LostReason) trước khi chuyển sang Đóng/Thất bại.");
+        Return;
+    EndIf;
+    ChangeStageAtServer(ChosenItem.Value);
 EndProcedure
 
 &AtServer
-Procedure ChangeStageAtServer()
-	If OpportunityService.ChangeStage(Object.Ref, Object.Stage, "Cập nhật từ Form", Object.LostReason) Then
-		Read();
-	EndIf;
+Function GetAvailableStagesAtServer(CurrentStage)
+    ResultList = New ValueList;
+    Candidates = New Array;
+    Candidates.Add(Enums.DemandStatus.New);
+    Candidates.Add(Enums.DemandStatus.Consulting);
+    Candidates.Add(Enums.DemandStatus.ViewingScheduled);
+    Candidates.Add(Enums.DemandStatus.Negotiating);
+    Candidates.Add(Enums.DemandStatus.Lost);
+    For Each Candidate In Candidates Do
+        If Candidate <> CurrentStage And OpportunityService.IsValidManualStageTransition(CurrentStage, Candidate) Then
+            ResultList.Add(Candidate, String(Candidate));
+        EndIf;
+    EndDo;
+    Return ResultList;
+EndFunction
+
+&AtServer
+Procedure ChangeStageAtServer(NewStage)
+    If OpportunityService.ChangeStage(Object.Ref, NewStage, "Cập nhật từ Form", Object.LostReason) Then
+        Read();
+    EndIf;
 EndProcedure
 
 &AtClient
@@ -112,8 +148,6 @@ Procedure LoadMatchingTableAtServer()
 	Query.SetParameter("DemandRef", Object.Ref);
 	MatchingTable.Load(Query.Execute().Unload());
 EndProcedure
-
-
 
 
 

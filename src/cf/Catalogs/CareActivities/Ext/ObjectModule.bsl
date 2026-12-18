@@ -59,7 +59,7 @@ Procedure BeforeWrite(Cancel)
 	EndIf;
 
 	If Not ValueIsFilled(TrimAll(Description)) Then
-		Description = Left(StrTemplate("%1 - %2", String(Type), String(Demand)), 25);
+		Description = Left(StrTemplate("%1 - %2", String(Type), String(Demand)), 100);
 	EndIf;
 
 EndProcedure

@@ -45,6 +45,23 @@ EndProcedure
 // Kiểm tra mỗi khách hàng chỉ có 1 nhu cầu đang mở và tự động tăng DemandRevision (D02, D03).
 //
 Procedure BeforeWrite(Cancel)
+    If Budget <= 0 Then
+	    ShowFieldError("Budget", "Ngân sách tối đa (Budget) phải lớn hơn 0.");
+	    Cancel = True;
+	    Return;
+	EndIf;
+
+	If ValueIsFilled(ValidUntil) And ValueIsFilled(CreatedAt) And ValidUntil < BegOfDay(CreatedAt) Then
+	    ShowFieldError("ValidUntil", "Ngày hết hạn nhu cầu không được nhỏ hơn ngày tạo.");
+	    Cancel = True;
+	    Return;
+	EndIf;
+
+	If AcceptedModels.Count() = 0 Then
+	    ShowFieldError("AcceptedModels", "Vui lòng chọn ít nhất một Dòng xe chấp nhận để hệ thống đối sánh.");
+	    Cancel = True;
+	    Return;
+	EndIf; 
 
 	If DataExchange.Load Then
 		Return;
@@ -106,12 +123,33 @@ Procedure BeforeWrite(Cancel)
 		EndIf;
 		CheckedModels.Add(Row.Model);
 	EndDo;
+    // Tự động sinh Description nếu nhân viên bỏ trống
+	If Not ValueIsFilled(Description) Then
+		ModelNames = New Array;
+		For Each Row In AcceptedModels Do
+			If ValueIsFilled(Row.Model) Then
+				ModelNames.Add(TrimAll(String(Row.Model)));
+			EndIf;
+		EndDo;
 
+		DescParts = New Array;
+		If ValueIsFilled(Customer) Then
+			DescParts.Add(TrimAll(String(Customer)));
+		EndIf;
+		If ModelNames.Count() > 0 Then
+			DescParts.Add(StrConcat(ModelNames, ", "));
+		EndIf;
+		If Budget > 0 Then
+			DescParts.Add(Format(Budget, "NFD=0") + " đ");
+		EndIf;
+
+		Description = Left(StrConcat(DescParts, " - "), Metadata().DescriptionLength);
+	EndIf;
 	// D03: Tăng DemandRevision khi tiêu chí đối sánh hoặc hiệu lực thay đổi
 	If Not IsNew() And HasMatchingCriteriaChanged() Then
 		DemandRevision = DemandRevision + 1;
 	EndIf;
-
+    	AdditionalProperties.Insert("WasNew", IsNew());
 EndProcedure
 
 // Tự động tính lại kết quả đối sánh khi nhu cầu thay đổi (D04 -> gọi M06 RefreshDemand).
@@ -121,7 +159,14 @@ Procedure OnWrite(Cancel)
 	If DataExchange.Load Then
 		Return;
 	EndIf;
-
+    WasNew = False;
+	If AdditionalProperties.Property("WasNew", WasNew) And WasNew Then
+		OpportunityService.WriteStageHistory(
+			Ref,
+			Enums.DemandStatus.EmptyRef(),
+			Stage,
+			"Khởi tạo nhu cầu mới");
+	EndIf;
 	MatchingService.RefreshDemand(Ref);
 
 EndProcedure

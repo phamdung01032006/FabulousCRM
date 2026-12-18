@@ -7,6 +7,8 @@
 			<Button name="CompleteTask" id="43">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.CompleteTask</CommandName>
+				<TextColor>#FFFFFF</TextColor>
+				<BackColor>#474DD2</BackColor>
 				<ExtendedTooltip name="CompleteTaskExtendedTooltip" id="44"/>
 			</Button>
 			<Button name="StartTask" id="45">
@@ -19,6 +21,7 @@
 	<ChildItems>
 		<InputField name="Code" id="1">
 			<DataPath>Object.Code</DataPath>
+			<ReadOnly>true</ReadOnly>
 			<EditMode>EnterOnInput</EditMode>
 			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 			<ContextMenu name="CodeContextMenu" id="2"/>
@@ -82,6 +85,7 @@
 		</InputField>
 		<InputField name="Status" id="28">
 			<DataPath>Object.Status</DataPath>
+			<ReadOnly>true</ReadOnly>
 			<EditMode>EnterOnInput</EditMode>
 			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 			<ContextMenu name="StatusContextMenu" id="29"/>
@@ -94,15 +98,15 @@
 			<ContextMenu name="CompletedAtContextMenu" id="32"/>
 			<ExtendedTooltip name="CompletedAtExtendedTooltip" id="33"/>
 		</InputField>
-		<InputField name="Result" id="34">
+		<TextDocumentField name="Result" id="34">
 			<DataPath>Object.Result</DataPath>
 			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 			<ContextMenu name="ResultContextMenu" id="35"/>
 			<ExtendedTooltip name="ResultExtendedTooltip" id="36"/>
-		</InputField>
+		</TextDocumentField>
 		<InputField name="OriginKey" id="40">
 			<DataPath>Object.OriginKey</DataPath>
+			<ReadOnly>true</ReadOnly>
 			<EditMode>EnterOnInput</EditMode>
 			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 			<ContextMenu name="OriginKeyContextMenu" id="41"/>

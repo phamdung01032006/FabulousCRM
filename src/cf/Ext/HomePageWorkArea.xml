@@ -7,6 +7,11 @@
 			<Height>10</Height>
 			<Visibility>
 				<xr:Common>true</xr:Common>
+				<xr:Value name="Role.SalesConsultant">false</xr:Value>
+				<xr:Value name="Role.VehicleManager">false</xr:Value>
+				<xr:Value name="Role.SalesManager">false</xr:Value>
+				<xr:Value name="Role.SystemAdministrator">false</xr:Value>
+				<xr:Value name="Role.InteractiveOpenExtReportsAndDataProcessors">false</xr:Value>
 			</Visibility>
 		</Item>
 	</LeftColumn>
@@ -16,6 +21,9 @@
 			<Height>10</Height>
 			<Visibility>
 				<xr:Common>true</xr:Common>
+				<xr:Value name="Role.SalesConsultant">false</xr:Value>
+				<xr:Value name="Role.VehicleManager">false</xr:Value>
+				<xr:Value name="Role.InteractiveOpenExtReportsAndDataProcessors">false</xr:Value>
 			</Visibility>
 		</Item>
 	</RightColumn>

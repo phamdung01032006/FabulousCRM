@@ -7,8 +7,8 @@
 			<Button name="CreateDemand" id="25">
 				<Type>CommandBarButton</Type>
 				<CommandName>Form.Command.CreateDemand</CommandName>
-				<TextColor>style:FormTextColor</TextColor>
-				<BackColor>#FFDE21</BackColor>
+				<TextColor>#FFFFFF</TextColor>
+				<BackColor>#305DA5</BackColor>
 				<BorderColor>style:ButtonTextColor</BorderColor>
 				<ExtendedTooltip name="CreateDemandExtendedTooltip" id="26"/>
 			</Button>
@@ -52,6 +52,7 @@
 					<ChildItems>
 						<InputField name="Code" id="1">
 							<DataPath>Object.Code</DataPath>
+							<ReadOnly>true</ReadOnly>
 							<EditMode>EnterOnInput</EditMode>
 							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 							<ContextMenu name="CodeContextMenu" id="2"/>

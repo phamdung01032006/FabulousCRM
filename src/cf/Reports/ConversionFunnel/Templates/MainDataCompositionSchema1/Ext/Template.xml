@@ -43,6 +43,26 @@
 				</v8:item>
 			</title>
 		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>AssignedEmployee</dataPath>
+			<field>AssignedEmployee</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Assigned employee</v8:content>
+				</v8:item>
+			</title>
+		</field>
+		<field xsi:type="DataSetFieldField">
+			<dataPath>CreatedAt</dataPath>
+			<field>CreatedAt</field>
+			<title xsi:type="v8:LocalStringType">
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Created at</v8:content>
+				</v8:item>
+			</title>
+		</field>
 		<dataSource>DataSource1</dataSource>
 		<query>SELECT
 	COUNT(DISTINCT Demands.Ref) AS TotalDemands
@@ -51,8 +71,10 @@ FROM
 	Catalog.PurchaseDemands AS Demands
 WHERE
 	NOT Demands.DeletionMark
+{WHERE
+	Demands.AssignedEmployee.* AS AssignedEmployee,
+	Demands.CreatedAt.* AS CreatedAt}
 ;
-
 ////////////////////////////////////////////////////////////////////////////////
 SELECT
 	1 AS StageOrder,
@@ -131,11 +153,16 @@ SELECT
 	FunnelData.StageOrder AS StageOrder,
 	FunnelData.StageName AS StageName,
 	FunnelData.Demand AS Demand,
+	FunnelData.Demand.AssignedEmployee AS AssignedEmployee,
+	FunnelData.Demand.CreatedAt AS CreatedAt,
 	ISNULL(Totals.TotalDemands, 0) AS TotalDemands
 FROM
 	FunnelDataTemp AS FunnelData
 		LEFT JOIN TotalDemandsTemp AS Totals
-		ON TRUE</query>
+		ON TRUE
+{WHERE
+	FunnelData.Demand.AssignedEmployee.* AS AssignedEmployee,
+	FunnelData.Demand.CreatedAt.* AS CreatedAt}</query>
 	</dataSet>
 	<calculatedField>
 		<dataPath>ConversionRate</dataPath>
@@ -163,6 +190,52 @@ FROM
 		<dcsset:name>Default</dcsset:name>
 		<dcsset:presentation xsi:type="xs:string">Default</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+			<dcsset:filter>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">AssignedEmployee</dcsset:left>
+					<dcsset:comparisonType>Equal</dcsset:comparisonType>
+					<dcsset:userSettingID>e3cf995c-9cb7-43a7-ba36-fe75fad40e3d</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Nhân viên kinh doanh</v8:content>
+						</v8:item>
+					</dcsset:userSettingPresentation>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">CreatedAt</dcsset:left>
+					<dcsset:comparisonType>GreaterOrEqual</dcsset:comparisonType>
+					<dcsset:right xsi:type="v8:StandardBeginningDate">
+						<v8:variant xsi:type="v8:StandardBeginningDateVariant">Custom</v8:variant>
+						<v8:date>0001-01-01T00:00:00</v8:date>
+					</dcsset:right>
+					<dcsset:userSettingID>6d108c4f-b6cc-4339-a5ad-c50576360aaf</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Từ ngày</v8:content>
+						</v8:item>
+					</dcsset:userSettingPresentation>
+				</dcsset:item>
+				<dcsset:item xsi:type="dcsset:FilterItemComparison">
+					<dcsset:use>false</dcsset:use>
+					<dcsset:left xsi:type="dcscor:Field">CreatedAt</dcsset:left>
+					<dcsset:comparisonType>LessOrEqual</dcsset:comparisonType>
+					<dcsset:right xsi:type="v8:StandardBeginningDate">
+						<v8:variant xsi:type="v8:StandardBeginningDateVariant">Custom</v8:variant>
+						<v8:date>0001-01-01T00:00:00</v8:date>
+					</dcsset:right>
+					<dcsset:userSettingID>290e9aa1-72bf-470f-bb0b-3abf2e009ba3</dcsset:userSettingID>
+					<dcsset:userSettingPresentation xsi:type="v8:LocalStringType">
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Đến ngày</v8:content>
+						</v8:item>
+					</dcsset:userSettingPresentation>
+				</dcsset:item>
+			</dcsset:filter>
 			<dcsset:order>
 				<dcsset:item xsi:type="dcsset:OrderItemField">
 					<dcsset:field>StageName</dcsset:field>

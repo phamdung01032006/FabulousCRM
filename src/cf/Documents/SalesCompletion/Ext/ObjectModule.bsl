@@ -29,8 +29,13 @@ Procedure BeforeWrite(Cancel, WriteMode, PostingMode)
 		If Not ValueIsFilled(ConfirmedBy) Then
 			ConfirmedBy = AccessControlService.CurrentEmployee();
 		EndIf;
+	EndIf; 
+	
+	If WriteMode = DocumentWriteMode.UndoPosting And Not AccessControlService.IsManagerRole() Then
+	    ShowUserMessage("Chỉ Quản lý kinh doanh mới có quyền hủy ghi sổ chứng từ Hoàn tất bán xe.");
+	    Cancel = True;
+	    Return;
 	EndIf;
-
 EndProcedure
 
 // Ghi sổ hoàn tất bán: giải phóng cam kết, chuyển xe Sold, ghi doanh số SalesResults và chốt Won (SC03, SR01).
@@ -112,6 +117,13 @@ Procedure Posting(Cancel, PostingMode)
 		StrTemplate("Hoàn tất bán xe %1; Doanh số: %2",
 			String(DepositInfo.Vehicle), ActualSalePrice));
 
+		EndProcedure
+		
+Procedure UndoPosting(Cancel)
+    If Not AccessControlService.IsManagerRole() Then
+        ShowUserMessage("Không được phép hủy ghi sổ chứng từ Hoàn tất bán xe (SalesCompletion).");
+        Cancel = True;
+    EndIf;
 EndProcedure
 
 #EndRegion

@@ -4,125 +4,188 @@
 	<UsePostingMode>Auto</UsePostingMode>
 	<RepostOnWrite>true</RepostOnWrite>
 	<AutoCommandBar name="FormCommandBar" id="-1"/>
+	<Events>
+		<Event name="OnCreateAtServer">OnCreateAtServer</Event>
+	</Events>
 	<ChildItems>
-		<InputField name="Number" id="1">
-			<DataPath>Object.Number</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="NumberContextMenu" id="2"/>
-			<ExtendedTooltip name="NumberExtendedTooltip" id="3"/>
-		</InputField>
-		<InputField name="Date" id="4">
-			<DataPath>Object.Date</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="DateContextMenu" id="5"/>
-			<ExtendedTooltip name="DateExtendedTooltip" id="6"/>
-		</InputField>
-		<InputField name="Demand" id="7">
-			<DataPath>Object.Demand</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="DemandContextMenu" id="8"/>
-			<ExtendedTooltip name="DemandExtendedTooltip" id="9"/>
-			<Events>
-				<Event name="OnChange">DemandOnChange</Event>
-			</Events>
-		</InputField>
-		<InputField name="Customer" id="10">
-			<DataPath>Object.Customer</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="CustomerContextMenu" id="11"/>
-			<ExtendedTooltip name="CustomerExtendedTooltip" id="12"/>
-		</InputField>
-		<InputField name="Vehicle" id="13">
-			<DataPath>Object.Vehicle</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="VehicleContextMenu" id="14"/>
-			<ExtendedTooltip name="VehicleExtendedTooltip" id="15"/>
-			<Events>
-				<Event name="OnChange">VehicleOnChange</Event>
-			</Events>
-		</InputField>
-		<InputField name="Consultant" id="16">
-			<DataPath>Object.Consultant</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ConsultantContextMenu" id="17"/>
-			<ExtendedTooltip name="ConsultantExtendedTooltip" id="18"/>
-		</InputField>
-		<InputField name="AgreedPrice" id="19">
-			<DataPath>Object.AgreedPrice</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="AgreedPriceContextMenu" id="20"/>
-			<ExtendedTooltip name="AgreedPriceExtendedTooltip" id="21"/>
-		</InputField>
-		<InputField name="DepositAmount" id="22">
-			<DataPath>Object.DepositAmount</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="DepositAmountContextMenu" id="23"/>
-			<ExtendedTooltip name="DepositAmountExtendedTooltip" id="24"/>
-		</InputField>
-		<InputField name="MinDepositApplied" id="25">
-			<DataPath>Object.MinDepositApplied</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="MinDepositAppliedContextMenu" id="26"/>
-			<ExtendedTooltip name="MinDepositAppliedExtendedTooltip" id="27"/>
-		</InputField>
-		<InputField name="ExpiresOn" id="28">
-			<DataPath>Object.ExpiresOn</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ExpiresOnContextMenu" id="29"/>
-			<ExtendedTooltip name="ExpiresOnExtendedTooltip" id="30"/>
-		</InputField>
-		<InputField name="PaymentEvidence" id="31">
-			<DataPath>Object.PaymentEvidence</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="PaymentEvidenceContextMenu" id="32"/>
-			<ExtendedTooltip name="PaymentEvidenceExtendedTooltip" id="33"/>
-		</InputField>
-		<CheckBoxField name="MoneyConfirmed" id="34">
-			<DataPath>Object.MoneyConfirmed</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<CheckBoxType>Auto</CheckBoxType>
-			<ContextMenu name="MoneyConfirmedContextMenu" id="35"/>
-			<ExtendedTooltip name="MoneyConfirmedExtendedTooltip" id="36"/>
-		</CheckBoxField>
-		<InputField name="CreatedBy" id="37">
-			<DataPath>Object.CreatedBy</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="CreatedByContextMenu" id="38"/>
-			<ExtendedTooltip name="CreatedByExtendedTooltip" id="39"/>
-		</InputField>
-		<InputField name="ConfirmedBy" id="40">
-			<DataPath>Object.ConfirmedBy</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ConfirmedByContextMenu" id="41"/>
-			<ExtendedTooltip name="ConfirmedByExtendedTooltip" id="42"/>
-		</InputField>
-		<InputField name="ConfirmedAt" id="43">
-			<DataPath>Object.ConfirmedAt</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="ConfirmedAtContextMenu" id="44"/>
-			<ExtendedTooltip name="ConfirmedAtExtendedTooltip" id="45"/>
-		</InputField>
-		<InputField name="Note" id="46">
-			<DataPath>Object.Note</DataPath>
-			<EditMode>EnterOnInput</EditMode>
-			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
-			<ContextMenu name="NoteContextMenu" id="47"/>
-			<ExtendedTooltip name="NoteExtendedTooltip" id="48"/>
-		</InputField>
+		<UsualGroup name="GroupMain" id="49">
+			<Title>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Đặt cọc xe</v8:content>
+				</v8:item>
+			</Title>
+			<TitleTextColor>#181C6B</TitleTextColor>
+			<TitleFont ref="style:NormalTextFont" height="20" bold="true" italic="false" underline="false" strikeout="false" kind="StyleItem" scale="100"/>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>en</v8:lang>
+					<v8:content>Group main</v8:content>
+				</v8:item>
+			</ToolTip>
+			<ExtendedTooltip name="GroupMainExtendedTooltip" id="50"/>
+			<ChildItems>
+				<UsualGroup name="GroupLeft" id="51">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Thông tin giữ chỗ và đặt cọc</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont ref="style:NormalTextFont" height="14" bold="false" italic="true" underline="true" strikeout="false" kind="StyleItem" scale="100"/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group left</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="GroupLeftExtendedTooltip" id="52"/>
+					<ChildItems>
+						<InputField name="Number" id="1">
+							<DataPath>Object.Number</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="NumberContextMenu" id="2"/>
+							<ExtendedTooltip name="NumberExtendedTooltip" id="3"/>
+						</InputField>
+						<InputField name="Date" id="4">
+							<DataPath>Object.Date</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="DateContextMenu" id="5"/>
+							<ExtendedTooltip name="DateExtendedTooltip" id="6"/>
+						</InputField>
+						<InputField name="Demand" id="7">
+							<DataPath>Object.Demand</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="DemandContextMenu" id="8"/>
+							<ExtendedTooltip name="DemandExtendedTooltip" id="9"/>
+							<Events>
+								<Event name="OnChange">DemandOnChange</Event>
+							</Events>
+						</InputField>
+						<InputField name="Customer" id="10">
+							<DataPath>Object.Customer</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="CustomerContextMenu" id="11"/>
+							<ExtendedTooltip name="CustomerExtendedTooltip" id="12"/>
+						</InputField>
+						<InputField name="Vehicle" id="13">
+							<DataPath>Object.Vehicle</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="VehicleContextMenu" id="14"/>
+							<ExtendedTooltip name="VehicleExtendedTooltip" id="15"/>
+							<Events>
+								<Event name="OnChange">VehicleOnChange</Event>
+							</Events>
+						</InputField>
+						<InputField name="Consultant" id="16">
+							<DataPath>Object.Consultant</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ConsultantContextMenu" id="17"/>
+							<ExtendedTooltip name="ConsultantExtendedTooltip" id="18"/>
+						</InputField>
+						<InputField name="AgreedPrice" id="19">
+							<DataPath>Object.AgreedPrice</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="AgreedPriceContextMenu" id="20"/>
+							<ExtendedTooltip name="AgreedPriceExtendedTooltip" id="21"/>
+						</InputField>
+						<InputField name="DepositAmount" id="22">
+							<DataPath>Object.DepositAmount</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="DepositAmountContextMenu" id="23"/>
+							<ExtendedTooltip name="DepositAmountExtendedTooltip" id="24"/>
+						</InputField>
+						<InputField name="ExpiresOn" id="28">
+							<DataPath>Object.ExpiresOn</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ExpiresOnContextMenu" id="29"/>
+							<ExtendedTooltip name="ExpiresOnExtendedTooltip" id="30"/>
+						</InputField>
+					</ChildItems>
+				</UsualGroup>
+				<UsualGroup name="GroupRight" id="53">
+					<Title>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Xác nhận tài chính</v8:content>
+						</v8:item>
+					</Title>
+					<TitleFont ref="style:NormalTextFont" height="14" bold="false" italic="true" underline="true" strikeout="false" kind="StyleItem" scale="100"/>
+					<ToolTip>
+						<v8:item>
+							<v8:lang>en</v8:lang>
+							<v8:content>Group right</v8:content>
+						</v8:item>
+					</ToolTip>
+					<Group>Vertical</Group>
+					<ExtendedTooltip name="GroupRightExtendedTooltip" id="54"/>
+					<ChildItems>
+						<InputField name="MinDepositApplied" id="25">
+							<DataPath>Object.MinDepositApplied</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="MinDepositAppliedContextMenu" id="26"/>
+							<ExtendedTooltip name="MinDepositAppliedExtendedTooltip" id="27"/>
+						</InputField>
+						<InputField name="PaymentEvidence" id="31">
+							<DataPath>Object.PaymentEvidence</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="PaymentEvidenceContextMenu" id="32"/>
+							<ExtendedTooltip name="PaymentEvidenceExtendedTooltip" id="33"/>
+						</InputField>
+						<CheckBoxField name="MoneyConfirmed" id="34">
+							<DataPath>Object.MoneyConfirmed</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="MoneyConfirmedContextMenu" id="35"/>
+							<ExtendedTooltip name="MoneyConfirmedExtendedTooltip" id="36"/>
+						</CheckBoxField>
+						<InputField name="CreatedBy" id="37">
+							<DataPath>Object.CreatedBy</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="CreatedByContextMenu" id="38"/>
+							<ExtendedTooltip name="CreatedByExtendedTooltip" id="39"/>
+						</InputField>
+						<InputField name="ConfirmedBy" id="40">
+							<DataPath>Object.ConfirmedBy</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ConfirmedByContextMenu" id="41"/>
+							<ExtendedTooltip name="ConfirmedByExtendedTooltip" id="42"/>
+						</InputField>
+						<InputField name="ConfirmedAt" id="43">
+							<DataPath>Object.ConfirmedAt</DataPath>
+							<ReadOnly>true</ReadOnly>
+							<EditMode>EnterOnInput</EditMode>
+							<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
+							<ContextMenu name="ConfirmedAtContextMenu" id="44"/>
+							<ExtendedTooltip name="ConfirmedAtExtendedTooltip" id="45"/>
+						</InputField>
+						<TextDocumentField name="Note" id="46">
+							<DataPath>Object.Note</DataPath>
+							<EditMode>EnterOnInput</EditMode>
+							<ContextMenu name="NoteContextMenu" id="47"/>
+							<ExtendedTooltip name="NoteExtendedTooltip" id="48"/>
+						</TextDocumentField>
+					</ChildItems>
+				</UsualGroup>
+			</ChildItems>
+		</UsualGroup>
 	</ChildItems>
 	<Attributes>
 		<Attribute name="Object" id="1">

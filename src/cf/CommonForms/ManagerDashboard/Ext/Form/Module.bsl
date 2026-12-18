@@ -12,6 +12,8 @@ EndProcedure
 Procedure RefreshDashboardAtServer()
 	Now = CurrentSessionDate();
 	Today = BegOfDay(Now);
+	NearLimit = EndOfDay(Today + 2 * 86400); // Mở rộng thêm 2 ngày tới
+
 
 	Query = New Query;
 	Query.Text =
@@ -40,18 +42,20 @@ Procedure RefreshDashboardAtServer()
 	|	AND Tasks.DueAt < &Now
 	|;
 	|SELECT
-	|	Res.BaseDeposit AS DepositDoc,
-	|	Res.Vehicle AS Vehicle,
-	|	Dep.Customer AS Customer,
-	|	Dep.ExpiresOn AS ExpiresOn
+	|    Res.BaseDeposit AS DepositDoc,
+	|    Res.Vehicle AS Vehicle,
+	|    Dep.Customer AS Customer,
+	|    Dep.ExpiresOn AS ExpiresOn,
+	|    CASE WHEN Dep.ExpiresOn < &Now THEN TRUE ELSE FALSE END AS IsOverdue
 	|FROM
-	|	AccumulationRegister.ActiveReservations.Balance(, ) AS Res
-	|		INNER JOIN Document.VehicleDeposit AS Dep
-	|		ON Res.BaseDeposit = Dep.Ref
+	|    AccumulationRegister.ActiveReservations.Balance(, ) AS Res
+	|        INNER JOIN Document.VehicleDeposit AS Dep
+	|        ON Res.BaseDeposit = Dep.Ref
 	|WHERE
-	|	Res.ReservedQuantityBalance > 0
-	|	AND Dep.ExpiresOn <= &Today
-	|;
+	|    Res.ReservedQuantityBalance > 0
+	|    AND Dep.ExpiresOn <= &NearLimit
+	|ORDER BY
+	|    Dep.ExpiresOn ASC;
 	|SELECT
 	|	Sales.Model AS Model,
 	|	SUM(Sales.SalesAmountTurnover) AS SalesAmount
@@ -73,6 +77,7 @@ Procedure RefreshDashboardAtServer()
 	|	SalesAmount DESC";
 	Query.SetParameter("Now", Now);
 	Query.SetParameter("Today", Today);
+	Query.SetParameter("NearLimit", NearLimit);
 
 	Results = Query.ExecuteBatch();
 	S1 = Results[0].Select();
@@ -108,3 +113,23 @@ Procedure RefreshDashboardAtServer()
 		SalesByConsultantChart.SetValue(Pt, SerCons, SelCons.SalesAmount);
 	EndDo;
 EndProcedure
+
+&AtClient
+Procedure ExpiringDepositsSelection(Item, SelectedRow, Field, StandardProcessing)
+	CurrentRow = Items.ExpiringDeposits.CurrentData;
+	If CurrentRow = Undefined Or Not ValueIsFilled(CurrentRow.DepositDoc) Then
+		Return;
+	EndIf;
+	OpenForm("Document.VehicleDeposit.ObjectForm", New Structure("Key", CurrentRow.DepositDoc));
+EndProcedure
+
+&AtClient
+Procedure OpenSelectedDeposit()
+    CurrentRow = Items.ExpiringDeposits.CurrentData;
+    If CurrentRow = Undefined Or Not ValueIsFilled(CurrentRow.DepositDoc) Then
+        ShowMessageBox(Undefined, "Vui lòng chọn một phiếu đặt cọc trong bảng.");
+        Return;
+    EndIf;
+    OpenForm("Document.VehicleDeposit.ObjectForm", New Structure("Key", CurrentRow.DepositDoc));
+EndProcedure
+

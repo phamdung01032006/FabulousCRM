@@ -9,6 +9,9 @@
 			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 			<ContextMenu name="MinimumDepositAmountContextMenu" id="2"/>
 			<ExtendedTooltip name="MinimumDepositAmountExtendedTooltip" id="3"/>
+			<Events>
+				<Event name="OnChange">MinimumDepositAmountOnChange</Event>
+			</Events>
 		</InputField>
 		<InputField name="DefaultDepositDays" id="4">
 			<DataPath>ConstantsSet.DefaultDepositDays</DataPath>
@@ -16,6 +19,9 @@
 			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 			<ContextMenu name="DefaultDepositDaysContextMenu" id="5"/>
 			<ExtendedTooltip name="DefaultDepositDaysExtendedTooltip" id="6"/>
+			<Events>
+				<Event name="OnChange">DefaultDepositDaysOnChange</Event>
+			</Events>
 		</InputField>
 		<InputField name="DefaultDemandDays" id="7">
 			<DataPath>ConstantsSet.DefaultDemandDays</DataPath>
@@ -23,6 +29,9 @@
 			<ExtendedEditMultipleValues>true</ExtendedEditMultipleValues>
 			<ContextMenu name="DefaultDemandDaysContextMenu" id="8"/>
 			<ExtendedTooltip name="DefaultDemandDaysExtendedTooltip" id="9"/>
+			<Events>
+				<Event name="OnChange">DefaultDemandDaysOnChange</Event>
+			</Events>
 		</InputField>
 	</ChildItems>
 	<Attributes>

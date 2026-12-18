@@ -32,6 +32,12 @@ Procedure BeforeWrite(Cancel, WriteMode, PostingMode)
 		If Not ValueIsFilled(ConfirmedAt) Then
 			ConfirmedAt = CurrentSessionDate();
 		EndIf;
+	EndIf;  
+	
+	If WriteMode = DocumentWriteMode.UndoPosting And Not AccessControlService.IsManagerRole() Then
+		    ShowUserMessage("Chỉ Quản lý kinh doanh mới có quyền hủy ghi sổ chứng từ Hủy đặt cọc.");
+		    Cancel = True;
+	    Return;
 	EndIf;
 
 EndProcedure
@@ -116,6 +122,13 @@ Procedure Posting(Cancel, PostingMode)
 		StrTemplate("Hủy cọc %1; Xe: %2; Bán lại: %3",
 			String(BaseDeposit), String(DepositInfo.Vehicle), ?(ReleaseAgain, "Có", "Không")));
 
+EndProcedure
+
+Procedure UndoPosting(Cancel)
+    If Not AccessControlService.IsManagerRole() Then
+        ShowUserMessage("Không được phép hủy ghi sổ chứng từ Hủy đặt cọc (DepositCancellation).");
+        Cancel = True;
+    EndIf;
 EndProcedure
 
 #EndRegion

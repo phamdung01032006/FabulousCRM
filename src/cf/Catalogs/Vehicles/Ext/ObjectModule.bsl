@@ -13,8 +13,14 @@ Procedure Filling(FillingData, FillingText, StandardProcessing)
 	If Not ValueIsFilled(Transmission) Then
 		Transmission = Enums.TransmissionType.Automatic;
 	EndIf;
-	
-		// Tự động sinh Description chuẩn nếu người dùng bỏ trống
+
+EndProcedure
+
+
+// Kiểm tra VIN, thông số xe (V02) và kiểm soát sửa hồ sơ theo trạng thái kinh doanh (V03).
+//
+Procedure BeforeWrite(Cancel)
+	// Tự động sinh Description chuẩn nếu người dùng bỏ trống
 	If Not ValueIsFilled(Description) Then
 		DescriptionParts = New Array;
 		ModelText = TrimAll(String(Model));
@@ -44,13 +50,6 @@ Procedure Filling(FillingData, FillingText, StandardProcessing)
 
 		Description = Left(StrConcat(DescriptionParts, " - "), Metadata().DescriptionLength);
 	EndIf;
-
-EndProcedure
-
-
-// Kiểm tra VIN, thông số xe (V02) và kiểm soát sửa hồ sơ theo trạng thái kinh doanh (V03).
-//
-Procedure BeforeWrite(Cancel)
 
 	If DataExchange.Load Then
 		Return;

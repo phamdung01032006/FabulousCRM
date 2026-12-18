@@ -39,3 +39,25 @@ Procedure FillVehicleDataAtServer()
 		InfoPapersCleared = Selection.PapersCleared;
 	EndIf;
 EndProcedure
+
+&AtClient
+Procedure OnOpen(Cancel)
+    UpdateActionVisibility();
+EndProcedure
+
+&AtClient
+Procedure ActionOnChange(Item)
+    UpdateActionVisibility();
+EndProcedure
+
+&AtClient
+Procedure UpdateActionVisibility()
+    IsSuspend = (Object.Action = PredefinedValue("Enum.ReleaseAction.SuspendSale"));
+    Items.ListPrice.Visible = Not IsSuspend;
+    Items.PapersConfirmed.Visible = Not IsSuspend;
+    If IsSuspend Then
+        Object.ListPrice = 0;
+        Object.PapersConfirmed = False;
+    EndIf;
+EndProcedure
+
